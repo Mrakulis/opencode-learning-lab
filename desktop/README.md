@@ -34,7 +34,7 @@ cd desktop
 npm run build
 ```
 
-`npm run data` regenerates the bundled data and copies `app.js`, `app.css`, and `index.html` from `../app/public`. Edit the web app copy, not `desktop/ui`, or the next build will overwrite it. `backend.js`, `platform.js`, and `lessons.js` are desktop-specific and stay in `desktop/ui`.
+`npm run data` regenerates the bundled data and copies `app.js`, `app.css`, and `index.html` from `../app/public`. Edit the web app copy, not `desktop/ui`, or the next build will overwrite it. `backend.js`, `platform.js`, and `lessons.js` are desktop-specific and stay in `desktop/ui`; `lesson-defs.js` is generated from `app/lib/lesson-defs.mjs`.
 
 Installers land in `src-tauri/target/release/bundle/`. That directory is the big one, so `desktop/.gitignore` keeps it out of the repo. If D: is tight, send Cargo's cache somewhere else:
 

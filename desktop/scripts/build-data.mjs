@@ -35,6 +35,7 @@ const source = path.join(repo, 'app', 'public');
 for (const name of ['app.js', 'app.css']) {
   fs.copyFileSync(path.join(source, name), path.join(ui, name));
 }
+fs.copyFileSync(path.join(repo, 'app', 'lib', 'lesson-defs.mjs'), path.join(ui, 'lesson-defs.js'));
 const html = fs.readFileSync(path.join(source, 'index.html'), 'utf8')
   .replace(/\/assets\/([^"]+)/g, '$1');
 fs.writeFileSync(path.join(ui, 'index.html'), html);

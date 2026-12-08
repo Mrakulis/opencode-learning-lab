@@ -54,7 +54,8 @@ It reads the OpenCode service registration from `~/.config/opencode/service.json
 | `lib/catalog.mjs` | OpenAPI catalog, guides, changelogs |
 | `lib/curriculum.mjs` | Course modules, explanations, steps, self-checks |
 | `lib/glossary.mjs` | Plain-language terms |
-| `lib/lessons.mjs` | Auto-graded and guided lessons |
+| `lib/lesson-defs.mjs` | Lesson definitions shared by the web and desktop apps |
+| `lib/lessons.mjs` | Web platform adapter for the lessons |
 | `lib/progress.mjs` | Progress persistence, including step checkboxes |
 | `public/` | UI (HTML, CSS, ES modules, platform adapter) |
 | `.data/progress.json` | Runtime progress (created on first run) |
