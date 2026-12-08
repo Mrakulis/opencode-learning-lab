@@ -105,7 +105,12 @@ try {
   check('read-only /oc proxy works', info.status === 200 && typeof info.body?.version === 'string', `status=${info.status} v=${info.body?.version}`);
 
   // BYOK endpoints (no real key is submitted; validation + 404 paths only)
-  const ints = await jget('/app-api/integrations');
+  let ints = await jget('/app-api/integrations');
+  // A freshly started server populates integrations only after plugins settle.
+  for (let attempt = 0; !(ints.body?.integrations ?? []).length && attempt < 12; attempt++) {
+    await new Promise((r) => setTimeout(r, 5000));
+    ints = await jget('/app-api/integrations');
+  }
   const intList = ints.body?.integrations ?? [];
   check('integrations projected (id/name/methods, no connections)', ints.body?.ok === true && intList.length > 0 && intList.every((i) => i.id && i.name && Array.isArray(i.methods)) && intList.every((i) => !('connections' in i)), `n=${intList.length}`);
   const fakeKey = 'sk-e2e-fake-key-do-not-store';

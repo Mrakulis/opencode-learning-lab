@@ -411,7 +411,7 @@ export function createLessons(platform) {
       const usage = await p.ok('GET', '/api/experimental/usage/limits');
       const flags = await p.ok('GET', '/api/experimental/flag');
       const migration = await p.ok('GET', '/api/experimental/migration/v1');
-      return [`web search providers: ${count(web.data)}`, `loaded locations: ${count(locations)}`, `usage budgets: ${count(usage.data.budgets)}`, `feature flags: ${Object.keys(flags.data).join(', ')}`, `V1 migration: ${migration.status}`];
+      return [`web search providers: ${count(web.data)}`, `loaded locations: ${count(locations)}`, `usage budgets: ${(usage.data?.budgets ?? []).length}${usage.data ? '' : ' (no usage workspace on this server)'}`, `feature flags: ${Object.keys(flags.data).join(', ')}`, `V1 migration: ${migration.status}`];
     } },
     { id: 'reset', title: 'Reset lab state', group: 'Capstone', mode: 'auto', goal: 'Delete only lab-prefixed sessions, automations, and blobs.', covers: tag('cleanup'), async run() {
       await p.cleanupLabState();
