@@ -28,3 +28,7 @@ The Markdown source of truth is [`docs/opencode-api/README.md`](docs/opencode-ap
 Unofficial community learning project. Not affiliated with, sponsored, or endorsed by Anomaly or the OpenCode project. OpenCode is a trademark of its respective owner; this lab is an independent teaching aid that runs against a locally installed OpenCode. Official documentation: https://opencode.ai/docs
 
 Licensed under the MIT License — see [LICENSE](LICENSE). Changelog texts in `docs/opencode-api/changelogs/` are reproduced from anomalyco/opencode under its MIT License; see `docs/opencode-api/changelogs/README.md`.
+
+## Support
+
+This lab is free and maintained in spare time. If it saved you time, you can support development via [GitHub Sponsors](https://github.com/sponsors/Mrakulis) — no amount is expected, and the app works fully without it.
