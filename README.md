@@ -1,6 +1,6 @@
 # OpenCode Learning Lab
 
-Interactive learning app for OpenCode 2.4.5 plus the full evidence-backed guide library.
+Interactive learning app for OpenCode 2.4.6 plus the full evidence-backed guide library.
 
 ## Start the app
 
@@ -10,7 +10,7 @@ node app/server.mjs
 
 Open **http://127.0.0.1:4173**.
 
-The app reads the live OpenCode server, covers all 205 API operations / 89 experimental operations, auto-grades safe labs, and keeps progress locally. See [`app/README.md`](app/README.md).
+The app reads the live OpenCode server, covers all 207 API operations / 91 experimental operations, auto-grades safe labs, and keeps progress locally. See [`app/README.md`](app/README.md).
 
 ## Start with the docs
 
@@ -22,3 +22,9 @@ The Markdown source of truth is [`docs/opencode-api/README.md`](docs/opencode-ap
 - Browser API calls are read-only.
 - Labs write only `lab-` state and clean it up.
 - Model-call lessons require explicit confirmation.
+
+## License & affiliation
+
+Unofficial community learning project. Not affiliated with, sponsored, or endorsed by Anomaly or the OpenCode project. OpenCode is a trademark of its respective owner; this lab is an independent teaching aid that runs against a locally installed OpenCode. Official documentation: https://opencode.ai/docs
+
+Licensed under the MIT License — see [LICENSE](LICENSE). Changelog texts in `docs/opencode-api/changelogs/` are reproduced from anomalyco/opencode under its MIT License; see `docs/opencode-api/changelogs/README.md`.

@@ -2,7 +2,7 @@
 
 **Decision:** For CI or any unattended run, preconfigure permissions, subscribe before sending, enforce an idle watchdog that distinguishes approval pauses from transport failure, validate structured output yourself, and pin the schema hash. Never rely on prompt wording to guarantee valid JSON.
 
-**Verified:** 2026-12-08 against OpenCode 2.4.5.
+**Verified:** 2026-12-08 against OpenCode 2.4.6 (checklist behaviors re-run; originally verified on 2.4.5).
 
 ## Learning outcomes
 
@@ -20,7 +20,7 @@
 - [ ] **Structured output is validated.** Parse the final assistant text with a JSON Schema/validator. The server returns text; it does not enforce your output schema unless you build that check.
 - [ ] **Retries are bounded.** A retry is safe for session creation and for prompts that reuse a stable message `id` (the schema documents idempotent behavior for both). Re-subscribing is required after a stream failure because missed events are not replayed.
 - [ ] **Cleanup runs in `finally`.** Abort the stream and delete disposable sessions. For a private server, terminate the child process.
-- [ ] **The schema is pinned.** Record `docs/opencode-api/openapi.json` SHA-256 `D0FC5C624F8726EF67D3CAF047DC704F2F99BD8621D406C52D5B21F442CDCE96` and the server version `2.4.5`. Re-capture after any upgrade.
+- [ ] **The schema is pinned.** Record `docs/opencode-api/openapi.json` SHA-256 `3A77FEEFCF158F87FD43973E29622A060057BB5052C133E10E4F2561FD0A6490` and the server version `2.4.6`. Re-capture after any upgrade.
 
 ## Symptom → cause → fix
 
@@ -41,10 +41,10 @@
 | Endpoint | Documented | Observed |
 | --- | --- | --- |
 | Every `/api/*` exercised here | `security: []` | 401 without Basic auth |
-| `POST /api/experimental/session/{sessionID}/wait` | "Returns at once when idle" | Returned **404** for idle sessions in both the lab and the server's own directory |
+| `POST /api/experimental/session/{sessionID}/wait` | "Returns at once when idle" | Returned **204** for an idle lab session on recheck 2026-12-08; an earlier capture observed 404 (unexplained, not reproduced) |
 | `POST /api/session/{id}/prompt` | `additionalProperties: false` | Unknown fields (`noReply`, `parts`) returned 200 and were ignored |
 
-Do not build CI completion on `/wait` until a later version is verified. Use execution events.
+Execution events remain the authoritative completion signal; `/wait` matched its documented idle behavior on the 2026-12-08 recheck but contradicted it during the first capture, so do not rely on it alone.
 
 ## Try it (safe failure reproduction)
 
@@ -59,7 +59,7 @@ opencode api get "/api/event?types=session.execution.started,session.idle"
 opencode api get /api/info
 ```
 
-Expected: `401`, then a `400` body beginning `{"_tag":"InvalidRequestError"…}`, then JSON with `"version":"2.4.5"`. Command 2 exits non-zero; that is the point.
+Expected: `401`, then a `400` body beginning `{"_tag":"InvalidRequestError"…}`, then JSON with `"version":"2.4.6"`. Command 2 exits non-zero; that is the point.
 
 ## Self-check
 

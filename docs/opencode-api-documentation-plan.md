@@ -33,7 +33,7 @@
 - A newest-features request authorizes incremental updates or a full documentation rebuild, including new/reorganized guides when required. Build full replacements in isolated staging, validate them first, and never preserve the original guide count at the expense of feature coverage.
 - Keep `REFRESH-HISTORY.md` append-only and `LATEST-FEATURES.md` current for the most recent audit. Include source URLs, comparison timestamps, installed/upstream versions, feature classifications, validation results, and uncertainty in every audit.
 - Include learner prerequisites, a safe lab setup, a client-selection guide, a glossary, a final capstone, and versioned/redacted visual aids with alt text and text equivalents. Optional scheduled audits may stage a report for human review but must not publish or alter software automatically.
-- The workspace is not a Git repository; do not initialize Git or add commit steps.
+- The workspace is the Git repository `Mrakulis/learn-opencode`. Commit only validated documentation changes; never commit `docs/opencode-api-backups/`, runtime progress (`.data/`), screenshots, or secrets.
 
 ## Review Focus
 

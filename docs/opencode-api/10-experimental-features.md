@@ -2,7 +2,7 @@
 
 **Decision:** Treat every `/api/experimental/*` route and every `experimental` or `voice` tag operation as a lab feature, not a production contract. Learn them read-only first, use a disposable session/blob/automation for writes, and record the version and gate in [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md). A 403 or 400 is evidence about a gate, not a broken install.
 
-**Verified:** 2026-12-08 against OpenCode 2.4.5. The API surface has **89 experimental operations** across 21 capability groups, arranged into eight runnable labs. Read-only calls and the session, blob, automation, and text-generation labs below were executed.
+**Verified:** 2026-12-08 against OpenCode 2.4.6 (labs re-run; originally verified on 2.4.5). The installed API surface has **91 experimental operations** across 21 capability groups, arranged into eight runnable labs. Read-only calls and the session, blob, automation, and text-generation labs below were executed. (The published 2.4.6 schema lists 2 more MCP-app operations that this server does not expose — see Lab 4.)
 
 ## Learning outcomes
 
@@ -13,13 +13,13 @@
 
 ## What counts as experimental
 
-An operation is experimental when its path starts with `/api/experimental/`, or its tag is `experimental` or `voice`. That is **89 operations**. Some are in "stable" tags (`session`, `mcp`, `filesystem`, `persistentPty`, `config`, `migration`, `usage`, `flag`) because only the path is experimental; the matrix records both.
+An operation is experimental when its path starts with `/api/experimental/`, or its tag is `experimental` or `voice`. That is **91 operations** in the installed snapshot (the published schema lists 2 more MCP-app operations this server does not expose). Some are in "stable" tags (`session`, `mcp`, `filesystem`, `persistentPty`, `config`, `migration`, `usage`, `flag`) because only the path is experimental; the matrix records both.
 
 ```powershell
 node -e "const j=require('./docs/opencode-api/openapi.json'); const ops=Object.entries(j.paths).flatMap(([p,i])=>Object.entries(i).filter(([m,o])=>['get','post','put','patch','delete'].includes(m)&&(p.includes('/api/experimental/')||(o.tags||[]).some(t=>t==='experimental'||t==='voice'))).map(([m])=>m+' '+p)); console.log(ops.length)"
 ```
 
-Expected: `89`.
+Expected: `91`.
 
 Experimental means:
 
@@ -46,14 +46,14 @@ Experimental behavior also comes from `opencode.json(c)` and the feature-flag en
 | `full_codemode` (feature flag) | `false` on this machine | Returned by `GET /api/experimental/flag` | live |
 | `experimental.policies` | deprecated | Use top-level `policies` | official config docs |
 
-The exact value type for `experimental.artifacts` and `experimental.machines` is **UNVERIFIED**; the live server only proves the keys gate the routes. Do not enable either just to run a lesson.
+Both keys are booleans in the official config schema (`properties.experimental.artifacts` / `.machines`: `{"type":"boolean"}`; fetched 2026-12-08), and live calls return `ForbiddenError` naming the key (machines: "Machines are disabled; enable experimental.machines"). Do not enable either just to run a lesson.
 
 ## Lab map
 
 | Lab | Group | Ops | Risk | Verified here |
 | --- | --- | ---: | --- | --- |
 | 1 | Status: flags, usage, migration, voice models | 4 | read-only | yes |
-| 2 | Session utilities: stats, export, log, instructions, terminal list | 9 | creates one disposable session | yes |
+| 2 | Session utilities: stats, export, log, instructions, terminal list, context usage/raw | 11 | creates one disposable session | yes (re-run 2.4.6) |
 | 3 | Generation and voice | 8 | provider cost; audio/provider setup | text generation yes; image/video/voice not run |
 | 4 | Integrations, MCP, config | 11 | changes global config/network if written | read-only MCP; writes not run |
 | 5 | Filesystem, blobs, media | 12 | writes files/blobs | blob lifecycle yes; FS writes not run |
@@ -129,7 +129,7 @@ Expected evidence: an empty lab session reports a numeric `sessions` value (`0` 
 
 `GET /api/experimental/session/{sessionID}/log` is **SSE**, not JSON. Its first frame is `log.synced`; read it with the parser from guide 04. The live probe returned `text/event-stream` and `data: {"type":"log.synced",…}`. Do not use `Invoke-RestMethod` on it.
 
-`POST /api/experimental/session/{sessionID}/wait` returned **404** for an idle session here, despite its "returns at once when idle" description. Use execution events for completion (guide 03).
+`POST /api/experimental/session/{sessionID}/wait` returned **204** for an idle lab session on recheck (2026-12-08), matching its "returns at once when idle" description; the first capture observed 404 (not reproduced, cause unknown). Execution events remain the authoritative completion signal (guide 03).
 
 ## Lab 3: Generation and voice
 
@@ -168,7 +168,7 @@ opencode api get /api/mcp | ConvertFrom-Json |
 opencode api get "/api/experimental/client-mcp?name=docs"
 ```
 
-Expected: seven configured MCP servers with statuses such as `connected` or `needs_auth`; the client-MCP call returns **400** because a plain GET is not a client transport (name/ticket/WebSocket are required). That is the contract, not a bug.
+Expected: seven configured MCP servers with statuses such as `connected` or `needs_auth`; the client-MCP call returns **400** because a plain GET is not a client transport (name/ticket/WebSocket are required). That is the contract, not a bug. The published 2.4.6 schema also lists `POST /api/experimental/mcp/{server}/app/resource` and `/app/call`; this server returns 404 for them (upstream-only at this baseline — verified 2026-12-08).
 
 | Route | Effect | Safe lab? |
 | --- | --- | --- |
@@ -288,7 +288,7 @@ Client MCP is a transport attachment, not a normal JSON read. A plain GET lacks 
 <details>
 <summary>Why is <code>session.wait</code> not used for completion?</summary>
 
-It returned 404 for idle sessions in this build, contradicting its description. `session.execution.succeeded` / `.failed` / `.interrupted` is the verified completion signal.
+It returned 204 for an idle lab session on recheck (2026-12-08), matching its description; the first capture's 404 was not reproduced. `session.execution.succeeded` / `.failed` / `.interrupted` is the verified completion signal.
 </details>
 
 <details>
@@ -316,7 +316,7 @@ opencode api delete /api/session/$id
 Automations: delete by `automationID` printed by the create call. Blobs: delete by `blobID`. Stop streams with their `AbortController`. Leave the shared service running. No cleanup is needed for the read-only labs.
 
 ## Complete experimental operation inventory
-### Session utilities (9 operations)
+### Session utilities (11 operations)
 
 | Operation | ID | Notes |
 | --- | --- | --- |
@@ -328,7 +328,9 @@ Automations: delete by `automationID` printed by the create call. Blobs: delete 
 | `GET /api/experimental/session/{sessionID}/instructions/entries` | `experimental.session.instructions.entry.list` | params: sessionID:path \|
 | `PUT /api/experimental/session/{sessionID}/instructions/entries/{key}` | `experimental.session.instructions.entry.put` | body: value:? \|
 | `DELETE /api/experimental/session/{sessionID}/instructions/entries/{key}` | `experimental.session.instructions.entry.remove` | params: sessionID:path,key:path; side effect \|
-| `GET /api/experimental/session/{sessionID}/log` | `experimental.session.log` | params: sessionID:path,after:query,follow:query \|
+| `GET /api/experimental/session/{sessionID}/log` | `experimental.session.log` | params: sessionID:path,after:query,follow:query |
+| `GET /api/experimental/session/{sessionID}/context/usage` | `experimental.session.contextUsage` | params: sessionID:path,topItems:query,includeText:query |
+| `GET /api/experimental/session/{sessionID}/context/raw` | `experimental.session.contextRaw` | params: sessionID:path,includePrompt:query |
 
 ### Generation (6 operations)
 

@@ -1,6 +1,6 @@
 # OpenCode 2 interactive learning guide
 
-A guide to the OpenCode 2.4.5 API, TUI, desktop app, Mrakulis VS Code sidebar, and the 89 experimental API operations on this machine. Anything marked installed was captured here on **2026-12-08**. Upstream-only features are labeled and never shown as installed.
+A guide to the OpenCode 2.4.6 API/TUI/server/desktop client, Mrakulis VS Code sidebar, and the 91 experimental API operations in the installed snapshot on this machine. Anything marked installed was captured here on **2026-12-08**. Upstream-only features are labeled and never shown as installed.
 
 ## Run the learning app
 
@@ -18,33 +18,35 @@ Open `http://127.0.0.1:4173`. It runs a 37-lesson, 6-module course with a 58-ter
 
 | Component | Installed | Evidence |
 | --- | --- | --- |
-| CLI / TUI | **2.4.5** | `opencode --version` → `opencode v2.4.5`; `@opencode/cli@2.4.5` |
-| Background server | **2.4.5**, `http://127.0.0.1:28894` | `opencode api get /api/info`; `opencode service status` |
+| CLI / TUI | **2.4.6** | `opencode --version` → `opencode v2.4.6`; `@opencode/cli@2.4.6` |
+| Background server | **2.4.6**, `http://127.0.0.1:28894` | `opencode api get /api/info`; `opencode service status` |
 | V1 SDK | **1.17.3** | `~/.config/opencode/node_modules/@opencode-ai/sdk/package.json` |
-| V2 client `@opencode/client` | **not installed** (upstream 2.4.5) | absent from global and config `node_modules` |
-| V2 SDK `@opencode/sdk` | **not installed** (upstream 2.4.5) | absent locally; `/workerd` documented upstream |
+| V2 client `@opencode/client` | **not installed** (upstream 2.4.6) | absent from global and config `node_modules` |
+| V2 SDK `@opencode/sdk` | **not installed** (upstream 2.4.6) | absent locally; `/workerd` documented upstream |
 | VS Code sidebar | **1.24.9** | `mrakulis.opencode2-vscode-gui@1.24.9` |
-| Desktop app | **0.0.0-beta-19723** | `OpenCode Beta.exe` version; beta update channel (upstream desktop 2.4.5) |
-| OpenAPI snapshot | 205 operations / 166 paths / 593 schemas | `docs/opencode-api/openapi.json` |
-| OpenAPI SHA-256 | `D0FC5C624F8726EF67D3CAF047DC704F2F99BD8621D406C52D5B21F442CDCE96` | `Get-FileHash` |
-| Official published schema | 205 operations / 579 schemas, SHA-256 `7DC91D38E3EC858A61D5C86E8E95B383E6C0AB4781B4E1EBF79ACEC560B251FF` | `https://opencode.ai/docs/openapi.json` |
-| Last verified (UTC) | `2026-12-08T02:09:54Z` | this capture |
-| Feature matrix | [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md) | 33 core tags / 89 experimental operations / client matrix |
-| Changelog archive | [`changelogs/`](changelogs/README.md) | 17 public V2 entries (v2.2.0–v2.4.5) + beta note |
+| Desktop app | **2.4.6** (stable; updated 2026-12-08 from beta) | `OpenCode.exe` file version 2.4.6; bundled CLI `opencode v2.4.6`; stable `latest` channel (see guide 08) |
+| OpenAPI snapshot | 207 operations / 168 paths / 612 schemas | `docs/opencode-api/openapi.json` |
+| OpenAPI SHA-256 | `3A77FEEFCF158F87FD43973E29622A060057BB5052C133E10E4F2561FD0A6490` | `Get-FileHash` |
+| Official published schema | 209 operations / 601 schemas, SHA-256 `9365555D5BB7E480062FD28A0565688F0EF421A1706FC36C159BA10C22B10971` (2.4.6; initial capture was 205 operations / 579 schemas) | `https://opencode.ai/docs/openapi.json` |
+| Last verified (UTC) | 2026-12-08 (verification completion pass; backup `2026-12-08T205912Z`) | labs re-run + window captures; see REFRESH-HISTORY |
+| Feature matrix | [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md) | 33 core tags / 91 experimental operations / client matrix |
+| Changelog archive | [`changelogs/`](changelogs/README.md) | 18 public V2 entries (v2.2.0–v2.4.6; all clients at 2.4.6) + beta note |
 
-The operation sets of the installed and published schemas match; schema-name counts differ because of generated alias suffixes. Details and the full audit are in [`LATEST-FEATURES.md`](LATEST-FEATURES.md). All 89 experimental operations are covered in [`10-experimental-features.md`](10-experimental-features.md), and [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md) records what is installed, first captured, and where to re-check it. The guide bundle has **14 Markdown files** (guides 01–10 plus README, `REFRESH-HISTORY.md`, `LATEST-FEATURES.md`, and `FEATURE-MATRIX.md`); [`changelogs/`](changelogs/README.md) adds 17 version files, a beta note, and a gap note.
+At initial capture the installed and published operation sets matched (schema-name counts differed only by generated alias suffixes). The published schema has since been republished as 2.4.6 (209 operations): the 2 session-context operations are now in the installed snapshot (207 operations); the 2 MCP-app operations remain **published-only** (the installed server does not expose them). Details and the full audit are in [`LATEST-FEATURES.md`](LATEST-FEATURES.md). All 91 installed experimental operations are covered in [`10-experimental-features.md`](10-experimental-features.md), and [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md) records what is installed, first captured, and where to re-check it. The guide bundle has **14 Markdown files** (guides 01–10 plus README, `REFRESH-HISTORY.md`, `LATEST-FEATURES.md`, and `FEATURE-MATRIX.md`); [`changelogs/`](changelogs/README.md) adds 18 version files, a beta note, and a gap note.
 
-**Blocker:** if `opencode api get /api/info` does not return `"version":"2.4.5"`, stop. These instructions are tied to this baseline; capture a new one instead of substituting a remote schema or another release.
+**Desktop service note:** while the stable desktop app runs, the shared service may be served by its bundled CLI (2.4.6) on the same port/database; otherwise the PATH CLI (2.4.6) serves it — same version either way since the 2026-12-08 upgrade (before the upgrade, `/api/info` flipped between 2.4.6 with the desktop running and 2.4.5 after it closed). Guide facts target the 2.4.6 API surface.
+
+**Blocker:** if `opencode api get /api/info` does not return `"version":"2.4.6"`, stop. These instructions are tied to this baseline; capture a new one instead of substituting a remote schema or another release.
 
 ## Prerequisites and safe lab
 
 - **OS evidence:** Windows (this capture). The API is platform-neutral; the default service port differs (28894 on Windows, 49374 on macOS/Linux/WSL).
-- **CLI:** `opencode` 2.4.5 already installed. Do not install or upgrade it to follow this guide.
+- **CLI:** `opencode` 2.4.6 already installed. Do not install or upgrade it to follow this guide.
 - **Provider/account:** model turns need provider credentials stored by the server (`opencode auth list`). A tiny turn on the default model costs a fraction of a cent; every cost-free exercise is marked.
 - **Node:** Node 22+ for the Node example (`node --version` was `v22.20.0`).
 - **Safe lab:** create `%LOCALAPPDATA%\Temp\opencode-api-lab`. Never point test sessions at a real project or home directory.
 - **No secrets:** never paste `service.json`, `opencode service get env`, auth exports, prompts, or private file contents into an issue, screenshot, or another model.
-- **Missing clients:** the TUI was not driven and the VS Code/desktop UIs were not inspected in this capture. Their visual steps are marked `UNVERIFIED`; every guide has an API read-only alternative.
+- **Clients:** TUI home/session-list/palette, VS Code sidebar, and desktop home/settings were pixel-verified on 2026-12-08; deeper flows (drawers, permission cards, browser/diff panes) remain marked `UNVERIFIED`; every guide has an API read-only alternative.
 
 ## Choose a client
 
@@ -71,7 +73,7 @@ Do not assume feature parity between clients. A feature's presence in one client
 7. [07. TUI](07-tui.md): launch, keys, settings, server correlation.
 8. [08. Desktop](08-desktop-app.md): installed beta, official surface, correlation.
 9. [09. Capstone](09-capstone.md): one session across clients, with cleanup.
-10. [10. Experimental features](10-experimental-features.md): all 89 experimental operations, gates, and safe labs.
+10. [10. Experimental features](10-experimental-features.md): all 91 installed experimental operations, gates, and safe labs.
 
 Then use [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md) as the version/status/update map.
 
@@ -84,9 +86,9 @@ Then use [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md) as the version/status/update m
 - [ ] 05. I reproduced the 401 and the comma-`types` 400 and can diagnose a stalled approval.
 - [ ] 06. I identified the exact extension ID, version, commands, and settings.
 - [ ] 07. I know the leader key, session keys, and where `cli.json` lives.
-- [ ] 08. I know the installed desktop build and why it is not 2.4.5.
+- [ ] 08. I know the installed desktop build (stable 2.4.6) and its separate client version.
 - [ ] 09. I observed one session across available clients and cleaned it up.
-- [ ] 10. I can name all 89 experimental operations by group, run the safe labs, and explain the 403/400/404 gates.
+- [ ] 10. I can name all 91 installed experimental operations by group, run the safe labs, and explain the 403/400 gates.
 - [ ] Matrix: I can use `FEATURE-MATRIX.md` to find where to re-check a feature on the next update.
 - [ ] Changelog: I can map a changelog headline from `changelogs/` to a matrix row and say whether it is installed, gated, or only documented.
 
@@ -108,11 +110,11 @@ Then use [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md) as the version/status/update m
 
 ## Visual aids
 
-No raster screenshots were captured. Every instruction has a text equivalent (command, JSON shape, or key sequence). If images are added later, name them with client and version (for example `tui-2.4.5-session-list.png`), redact prompts/paths/tokens, and provide alt text plus the text equivalent here. UI-only steps that were not inspected are marked `UNVERIFIED`.
+No raster screenshots are committed in this guide bundle (verification window captures from 2026-12-08 were kept outside `docs/` because they can contain prompts and paths). Every instruction has a text equivalent (command, JSON shape, or key sequence). If images are added later, name them with client and version (for example `tui-2.4.6-session-list.png`), redact prompts/paths/tokens, and provide alt text plus the text equivalent here. UI-only steps that were not inspected are marked `UNVERIFIED`.
 
 ## Maintenance: backup, restore, refresh, rebuild
 
-- **Backup before every refresh/rebuild:** copy the current Markdown, `changelogs/`, `openapi.json`, and `assets/` to `docs/opencode-api-backups/<UTC>/`. The pre-refresh backup for this update is `docs/opencode-api-backups/2026-12-08T015932Z/`; the validated snapshot is `docs/opencode-api-backups/2026-12-08T020954Z/`; the earlier snapshots are `2026-12-08T020808Z/`, `2026-12-08T015236Z/`, and `2026-12-08T010612Z/`.
+- **Backup before every refresh/rebuild:** copy the current Markdown, `changelogs/`, `openapi.json`, and `assets/` to `docs/opencode-api-backups/<UTC>/`. The pre-refresh backup for this update is `docs/opencode-api-backups/2026-12-08T015932Z/`; the validated snapshot is `docs/opencode-api-backups/2026-12-08T020954Z/`; the earlier snapshots are `2026-12-08T020808Z/`, `2026-12-08T015236Z/`, and `2026-12-08T010612Z/`; the 2026-12-08 verification-completion backup is `2026-12-08T205912Z/` and the 2.4.6 baseline-bump backup is `2026-12-08T214215Z/`.
 - **Restore:** copy that directory's contents back over `docs/opencode-api/` (or into a temp directory and diff first). No Git is required.
 - **Changelog archive:** refresh [`changelogs/`](changelogs/README.md) from `https://opencode.ai/changelog.xml`; add new version files, never rewrite old entries. The beta line has no feature notes; do not infer features from `v0.0.0-beta-*` tags.
 - **History:** append every change to [`REFRESH-HISTORY.md`](REFRESH-HISTORY.md); never rewrite old entries.

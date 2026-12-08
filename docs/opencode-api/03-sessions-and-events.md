@@ -2,7 +2,7 @@
 
 **Decision:** Create a session with an explicit location, subscribe to `/api/event` **before** sending work, send with `resume: false` when you only want to add context, and treat `session.execution.succeeded` / `.failed` / `.interrupted` as completion. Do not wait for "one assistant message".
 
-**Verified:** 2026-12-08 against OpenCode 2.4.5.
+**Verified:** 2026-12-08 against OpenCode 2.4.6 (labs re-run; originally verified on 2.4.5).
 
 ## Learning outcomes
 
@@ -56,7 +56,7 @@ The response is `{ "data": Session.Inbox.User }`, not the final answer. The desc
 
 ### The V1 `noReply` flag does not exist
 
-The 2.4.5 schema has no `noReply` property. Because the server ignores unknown JSON body fields, sending `{"text":"x","noReply":true}` returns **200** and silently behaves like a normal prompt. Verified. Use `resume: false` instead:
+The 2.4.6 schema has no `noReply` property (the only `parts` property in the schema is `SessionContextUsage.RawInfo.parts`, unrelated to messages). Because the server ignores unknown JSON body fields, sending `{"text":"x","noReply":true}` returns **200** and silently behaves like a normal prompt. Verified. Use `resume: false` instead:
 
 ```json
 { "text": "Background note for later.", "resume": false }
@@ -173,7 +173,7 @@ Expected evidence: a `ses_…` ID, a `msg_…` inbox ID, `steer`, inbox count `1
 <details>
 <summary>Why did `noReply: true` return 200 but still start the agent?</summary>
 
-The 2.4.5 prompt schema has no `noReply` field, and the server ignores unknown body properties instead of rejecting them. The request became a normal prompt. Use `resume: false` to add an inbox item without starting the agent.
+The 2.4.6 prompt schema has no `noReply` field, and the server ignores unknown body properties instead of rejecting them. The request became a normal prompt. Use `resume: false` to add an inbox item without starting the agent.
 </details>
 
 <details>

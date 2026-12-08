@@ -2,7 +2,7 @@
 
 **Decision:** On this installation, the copy-pasteable example is plain Node 22 `fetch` against the shared server. No V2 client or SDK is installed, so there is no import to resolve. The script subscribes before sending, uses `resume:false` for context, and deletes its session in `finally`.
 
-**Verified:** 2026-12-08 against OpenCode 2.4.5. Run twice; both runs passed and `opencode service status` still reported only `http://127.0.0.1:28894`.
+**Verified:** 2026-12-08 against OpenCode 2.4.6 (example re-run: subscribed → started → succeeded, `pong`, inbox 1, deleted; originally run twice on 2.4.5). `opencode service status` still reported only `http://127.0.0.1:28894`.
 
 ## Learning outcomes
 
@@ -15,7 +15,7 @@
 Save as `example.mjs` and run `node example.mjs`. It uses the default Windows service URL; the script reads its own `OPENCODE_URL` variable if you need another port.
 
 ```js
-// Verified against OpenCode 2.4.5 on 2026-12-08.
+// Verified against OpenCode 2.4.6 on 2026-12-08 (re-run; originally 2.4.5).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -138,7 +138,7 @@ inbox count 1
 deleted ses_…
 ```
 
-Both runs completed with `assistant text "pong"`, and no new listener appeared. The default model on this machine is `opencode-go/deepseek-v4.1-flash`, listed at **$0.15 input / $0.60 output per million tokens**; a two-word reply costs well under a cent. Substitute a local or free model if you prefer zero provider cost.
+The 2.4.6 re-run completed with `assistant text "pong"` (and no new listener appeared). The default model on this machine at recheck was `opencode/muse-ember-1.1-free` (`GET /api/model/default`); at the first capture it was `opencode-go/deepseek-v4.1-flash`. Substitute a local or free model if you prefer zero provider cost.
 
 ### Why there is no server shutdown in `finally`
 
@@ -158,7 +158,7 @@ $id = (opencode api get "/api/session?limit=1" | ConvertFrom-Json).data[0].id
 opencode api session.get --param sessionID=$id
 ```
 
-Expected: `/api/info` returns `"version":"2.4.5"`; the session query returns `{ "data": [ … ], "cursor": { … } }` with one item; `session.get` returns `{ "data": Session.Info }`.
+Expected: `/api/info` returns `"version":"2.4.6"`; the session query returns `{ "data": [ … ], "cursor": { … } }` with one item; `session.get` returns `{ "data": Session.Info }`.
 
 **Argument trap:** `--param` is applied when you call an **operation ID** (`session.list --param limit=1`), not when you give a raw method and path (`get /api/session --param limit=1`). In the raw form, put the query in the path: `"/api/session?limit=1"`. Verified: the operation-ID form returned one item; the raw method/path form with `--param` was not filtered.
 

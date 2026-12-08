@@ -2,7 +2,7 @@
 
 **Decision:** The full-screen TUI is a client of the same background server. Launch it in the project you mean, use the Command Palette (`Ctrl+P`) when a remembered shortcut fails, and read `cli.json` for terminal-only settings. Do not treat a TUI keybinding as an API feature or assume it matches another client.
 
-**Verified:** 2026-12-08 against OpenCode 2.4.5. Installed command/help/config evidence is verified; the interactive screen was **not driven** in this capture, so individual visual labels are marked `UNVERIFIED (TUI not driven)` and are otherwise sourced from the official V2 TUI/keybind pages.
+**Verified:** 2026-12-08 against OpenCode 2.4.6. Installed command/help/config evidence is verified; the home screen was re-verified on 2.4.6 and the session list (`Ctrl+X` `L`) and command palette (`Ctrl+P`) were pixel-verified on 2.4.5 via window captures. Composer send/`@`/`!` flows remain `UNVERIFIED (TUI not driven)` and are otherwise sourced from the official V2 TUI/keybind pages.
 
 ## Learning outcomes
 
@@ -25,7 +25,7 @@
 | `opencode mini` | Minimal interactive interface | `opencode mini --help` |
 | `opencode run "<text>"` | Non-interactive one-shot | `opencode run --help` |
 
-`opencode --version` printed `opencode v2.4.5`. `opencode service status` printed `http://127.0.0.1:28894`, the shared server the TUI uses by default.
+`opencode --version` printed `opencode v2.4.6` (rechecked after upgrade). `opencode service status` printed `http://127.0.0.1:28894`, the shared server the TUI uses by default.
 
 ## Terminal settings
 
@@ -87,7 +87,7 @@ Sources: `https://opencode.ai/docs/cli/tui/`, `/cli/commands/`, `/cli/keybinds/`
 7. **Handle a permission.** A permission prompt waits for a decision. Approve once, approve always, or reject. Rejecting one pending request rejects the other pending requests in that session (official permissions docs).
 8. **Review changes.** `/diff`, then `d` to choose the scope. The TUI compares working/branch state through the server's VCS routes.
 9. **Use tabs.** `Ctrl+Tab` / `Ctrl+Shift+Tab` moves between open sessions; `Ctrl+X` then `W` closes; `Ctrl+Shift+T` reopens.
-10. **Change terminal behavior.** `Ctrl+P` → **Open settings** edits `cli.json`, not the project's `opencode.json`.
+10. **Change terminal behavior.** `Ctrl+P` → **Open settings** edits `cli.json`, not the project's `opencode.json`. Verified 2026-12-08: the palette opened (`Search commands`) listing Switch session, Switch model, and Open settings.
 
 ## Try it: TUI/server correlation exercise
 
@@ -103,7 +103,7 @@ $id = (opencode api session.create --data $body | ConvertFrom-Json).data.id
 $id
 ```
 
-2. In the TUI, press `Ctrl+X` then `L` (or `/sessions`) and look for `tui-correlation`. `UNVERIFIED (TUI not driven)`.
+2. In the TUI, press `Ctrl+X` then `L` (or `/sessions`) and look for `tui-correlation`. Verified 2026-12-08: the list opened scoped to the launch directory (`Search sessions in opencode-api-lab`) with the API-created session highlighted under Today; the footer showed `all projects ctrl+a`.
 3. In another terminal, confirm the same ID:
 
 ```powershell

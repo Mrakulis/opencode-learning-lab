@@ -2,6 +2,8 @@
 
 A Rust + Tauri 2 shell around the same learning UI as `../app`. It uses the system webview instead of bundling Chromium, and talks to the local OpenCode server directly.
 
+Unofficial community project; not affiliated with or endorsed by Anomaly/OpenCode. See the root README for license and attribution.
+
 ## What is in the box
 
 - Rust backend: reads `~/.config/opencode/service.json`, proxies authenticated HTTP, forwards SSE events, and stores progress in the app-data directory.

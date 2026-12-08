@@ -1,8 +1,8 @@
 # 01. Architecture: one server, many clients, no client-side tool loop
 
-**Decision:** In OpenCode 2.4.5 the server owns configuration, credentials, sessions, workspace search, model calls, and tool execution. The TUI, desktop app, VS Code sidebar, and web UI are clients that call the same HTTP API. Do not build a client that executes tools or maintains its own session store.
+**Decision:** In OpenCode 2.4.6 the server owns configuration, credentials, sessions, workspace search, model calls, and tool execution. The TUI, desktop app, VS Code sidebar, and web UI are clients that call the same HTTP API. Do not build a client that executes tools or maintains its own session store.
 
-**Verified:** 2026-12-08 against the live server at `http://127.0.0.1:28894` (OpenCode 2.4.5). Schema: `docs/opencode-api/openapi.json`, SHA-256 `D0FC5C624F8726EF67D3CAF047DC704F2F99BD8621D406C52D5B21F442CDCE96`.
+**Verified:** 2026-12-08 against the live server at `http://127.0.0.1:28894` (OpenCode 2.4.6). Schema: `docs/opencode-api/openapi.json`, SHA-256 `3A77FEEFCF158F87FD43973E29622A060057BB5052C133E10E4F2561FD0A6490`.
 
 ## Learning outcomes
 
@@ -27,7 +27,7 @@ There is **no client tool-call loop** in the installed API. The client sends tex
 
 ```text
 ┌──────────────────────┐   HTTP + SSE    ┌────────────────────────────────────┐
-│ TUI / desktop /      │ ──────────────▶ │ Shared background server (2.4.5)   │
+│ TUI / desktop /      │ ──────────────▶ │ Shared background server (2.4.6)   │
 │ VS Code / web client │ ◀────────────── │ 127.0.0.1:28894                    │
 └──────────────────────┘  /api/event     │                                    │
                                           │  Location A ─ sessions ─ messages  │
@@ -41,12 +41,12 @@ The server can serve several locations (projects) at once. Each session is bound
 
 ## Current-capability index
 
-The installed schema has **205 operations** across **33 tags**, including **89 experimental operations**. The index keeps every one of them. "Not covered" means this guide skips it, not that the API lacks it. The complete feature/version/update map is [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md).
+The installed schema has **207 operations** across **33 tags**, including **91 experimental operations**. The index keeps every one of them. "Not covered" means this guide skips it, not that the API lacks it. The complete feature/version/update map is [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md).
 
 | Tag / capability | Operations | Where covered |
 | --- | ---: | --- |
 | `server`, `location` | 5 | 01, 02 |
-| `session`, `permission`, `form`, `event` | 54 | 03, 04, 05, 10 (experimental session utilities) |
+| `session`, `permission`, `form`, `event` | 56 | 03, 04, 05, 10 (experimental session utilities) |
 | `agent`, `model`, `provider`, `credential`, `integration` | 23 | 02, 03, 10 (experimental integration route) |
 | `config`, `command`, `skill`, `plugin` | 9 | 01, 07, 10 (experimental config route) |
 | `filesystem`, `vcs`, `worktree`, `reference`, `shell`, `pty`, `persistentPty` | 40 | 01 overview; 10 for experimental FS and persistent PTY |
@@ -59,7 +59,7 @@ Verify the count yourself:
 node -e "const j=require('./docs/opencode-api/openapi.json'); const ops=Object.values(j.paths).flatMap(p=>Object.keys(p).filter(m=>['get','post','put','patch','delete'].includes(m))); console.log('paths',Object.keys(j.paths).length,'operations',ops.length)"
 ```
 
-Expected: `paths 166 operations 205`. The schema contains several routes with the same leading path but different methods, so count operations rather than path strings.
+Expected: `paths 168 operations 207`. The schema contains several routes with the same leading path but different methods, so count operations rather than path strings.
 
 ## Client matrix (only verified cells)
 
@@ -83,7 +83,7 @@ opencode api get /api/location
 
 Expected, from this machine:
 
-- `/api/info` returns `version: "2.4.5"`, `pid`, `urls` with `http://127.0.0.1:28894`, and `capabilities.persistentPty: true`.
+- `/api/info` returns `version: "2.4.6"`, `pid`, `urls` with `http://127.0.0.1:28894`, and `capabilities.persistentPty: true`.
 - `/api/location` returns the **server's** working directory (`C:\Users\<user>` here), not necessarily your shell's current directory.
 
 That second result is the architecture in one line: the server, not the terminal, decides the default location.
@@ -99,7 +99,7 @@ That second result is the architecture in one line: the server, not the terminal
 <details>
 <summary>Does a client have to send tool results back to the server?</summary>
 
-No. The server executes tools and records their results in the assistant message content (`type: "tool"`, `state.status: "completed"`). A client only renders and approves. There is no client tool-call loop in the 2.4.5 API.
+No. The server executes tools and records their results in the assistant message content (`type: "tool"`, `state.status: "completed"`). A client only renders and approves. There is no client tool-call loop in the 2.4.6 API.
 </details>
 
 <details>

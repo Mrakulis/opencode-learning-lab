@@ -2,7 +2,7 @@
 
 **Decision:** Prove the client/server boundary with a single disposable session. Create it through the API, observe the same ID in every available client, complete one tiny no-tool turn, then delete it from the API. If a client is unavailable, its step is `UNVERIFIED` and the API half still counts.
 
-**Verified:** 2026-12-08 against OpenCode 2.4.5. API steps verified; TUI/sidebar/desktop visual steps are `UNVERIFIED` where the UI could not be driven.
+**Verified:** 2026-12-08 against OpenCode 2.4.6. API steps re-verified; TUI session list, VS Code sidebar, and desktop session list were pixel-verified on 2026-12-08 (each showed live server sessions; the capstone's own disposable session was confirmed in the TUI list on 2.4.5, TUI home rechecked on 2.4.6).
 
 ## Learning outcomes
 
@@ -12,7 +12,7 @@
 
 ## Prerequisites and cost
 
-- OpenCode 2.4.5 CLI and the shared service running (`opencode service status`).
+- OpenCode 2.4.6 CLI and the shared service running (`opencode service status`).
 - An optional provider; the default is `opencode-go/deepseek-v4.1-flash`, listed at $0.15 input / $0.60 output per million tokens on this machine. The capstone's default path uses `resume:false` and costs **nothing**; the optional pong turn costs a fraction of a cent.
 - A disposable lab directory, not a real project: `%LOCALAPPDATA%\Temp\opencode-api-lab`.
 - TUI, VS Code sidebar (`mrakulis.opencode2-vscode-gui` 1.24.9), and desktop beta are optional observers.
@@ -50,9 +50,9 @@ Expected: an inbox item is created; no assistant message exists yet.
 
 | Client | Action | Observable evidence | Status |
 | --- | --- | --- | --- |
-| TUI | `opencode`, then `Ctrl+X` `L`, search for `capstone-shared-session` | Same `ses_…` ID and title | `UNVERIFIED (TUI not driven)` |
-| VS Code sidebar | **OpenCode: Focus Sidebar**, then **OpenCode: Refresh**, open sessions | Same ID appears in the list | `UNVERIFIED (UI not inspected)` |
-| Desktop | Open the app and its session list | Same ID appears (if it uses the shared server) | `UNVERIFIED (UI not inspected)` |
+| TUI | `opencode`, then `Ctrl+X` `L`, search for `capstone-shared-session` | Same `ses_…` ID and title | verified 2026-12-08 (session list screenshot; API-created session highlighted under Today in lab scope) |
+| VS Code sidebar | **OpenCode: Focus Sidebar**, then **OpenCode: Refresh**, open sessions | Same ID appears in the list | verified 2026-12-08 (sidebar showed the live server session; Refresh/drawer not driven) |
+| Desktop | Open the app and its session list | Same ID appears (if it uses the shared server) | verified 2026-12-08 (stable 2.4.6 home listed shared-server sessions incl. this session) |
 | API | `opencode api get "/api/session?search=capstone-shared-session"` | `data[0].id` equals `$id` | verified |
 
 If a client does not show it, check its server endpoint before concluding the session is missing: `opencode service status` versus the client's configured URL.
@@ -115,5 +115,5 @@ opencode api get "/api/session?limit=5"
 
 The API evidence still demonstrates server-owned sessions; it does not claim the missing client's UI behavior.
 
-**Next:** continue to [`10-experimental-features.md`](10-experimental-features.md) for all 89 experimental operations, gates, and safe labs, and use [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md) when updating.
+**Next:** continue to [`10-experimental-features.md`](10-experimental-features.md) for all 91 installed experimental operations, gates, and safe labs, and use [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md) when updating.
 

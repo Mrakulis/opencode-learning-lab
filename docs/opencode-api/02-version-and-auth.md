@@ -1,8 +1,8 @@
 # 02. Versions, clients, authentication, and workspace boundaries
 
-**Decision:** Use the installed 2.4.5 CLI and raw HTTP for the examples in this guide. The V2 JavaScript client (`@opencode/client`) and embedded SDK (`@opencode/sdk`) are **not installed** here, so do not copy a V2 import into a script on this machine. Every operational `/api/*` request exercised here needs HTTP Basic auth with the fixed username `opencode`; pairing/connect links are a separate one-time flow.
+**Decision:** Use the installed 2.4.6 CLI and raw HTTP for the examples in this guide. The V2 JavaScript client (`@opencode/client`) and embedded SDK (`@opencode/sdk`) are **not installed** here, so do not copy a V2 import into a script on this machine. Every operational `/api/*` request exercised here needs HTTP Basic auth with the fixed username `opencode`; pairing/connect links are a separate one-time flow.
 
-**Verified:** 2026-12-08 against OpenCode 2.4.5.
+**Verified:** 2026-12-08 against OpenCode 2.4.6 (auth rechecked: unauthenticated 401, Basic auth via service password).
 
 ## Learning outcomes
 
@@ -14,11 +14,11 @@
 
 | Option | Installed? | Exact evidence | Use it when |
 | --- | --- | --- | --- |
-| CLI `opencode` | Yes, 2.4.5 | `@opencode/cli@2.4.5`; `opencode --version` → `opencode v2.4.5` | You want the TUI, `run`, `session`, `api`, or service control |
-| Raw HTTP + SSE | Yes, via the CLI or any HTTP client | 205 operations in `openapi.json`; Basic auth verified | Scripts, CI, or any language on this machine |
-| V1 `@opencode-ai/sdk` | Yes, 1.17.3 | `~/.config/opencode/node_modules/@opencode-ai/sdk/package.json` lists exports `.`, `./client`, `./server`, `./v2`, `./v2/client`, `./v2/gen/client`, `./v2/server` | Maintaining a V1 integration only; its contracts are **not** the 2.4.5 server contract |
+| CLI `opencode` | Yes, 2.4.6 | `@opencode/cli@2.4.6`; `opencode --version` → `opencode v2.4.6` | You want the TUI, `run`, `session`, `api`, or service control |
+| Raw HTTP + SSE | Yes, via the CLI or any HTTP client | 207 operations in `openapi.json`; Basic auth verified | Scripts, CI, or any language on this machine |
+| V1 `@opencode-ai/sdk` | Yes, 1.17.3 | `~/.config/opencode/node_modules/@opencode-ai/sdk/package.json` lists exports `.`, `./client`, `./server`, `./v2`, `./v2/client`, `./v2/gen/client`, `./v2/server` | Maintaining a V1 integration only; its contracts are **not** the 2.4.6 server contract |
 | V2 `@opencode/client` | No | No `@opencode/client` directory under the global npm root or `~/.config/opencode/node_modules` | You install it with explicit approval first |
-| V2 `@opencode/sdk` | No | No `@opencode/sdk` directory locally; npm publishes 2.4.5 | You want an embedded host and have approved installing it |
+| V2 `@opencode/sdk` | No | No `@opencode/sdk` directory locally; npm publishes 2.4.6 | You want an embedded host and have approved installing it |
 | `@opencode/sdk/workerd` | No locally; documented upstream | Official Cloudflare guide imports `@opencode/sdk/workerd` | A Cloudflare Durable Object; verify the export after installing |
 
 **V1 versus V2 rule:** `@opencode-ai/sdk` is the V1 package. `@opencode/client` and `@opencode/sdk` are V2. A V1 `parts[]` message, a `noReply` flag, or a `@opencode-ai/sdk` import is not a V2 example. The installed V1 package happens to contain `./v2` entrypoints, but that does not make it the released V2 client; treat it as legacy.
@@ -64,7 +64,7 @@ Invoke-RestMethod http://127.0.0.1:28894/api/info -Headers @{ Authorization = "B
   Select-Object version, pid
 ```
 
-Expected: `version 2.4.5` and the current server PID.
+Expected: `version 2.4.6` and the current server PID.
 
 `opencode api` does this for you, which is why it works without a visible header:
 
@@ -114,7 +114,7 @@ opencode api get /api/info
 opencode api get /api/location
 ```
 
-Expected evidence: your shell path, `401`, a JSON body with `"version":"2.4.5"`, and a `directory` that may differ from the shell path.
+Expected evidence: your shell path, `401`, a JSON body with `"version":"2.4.6"`, and a `directory` that may differ from the shell path.
 
 ## Self-check
 
@@ -127,7 +127,7 @@ Both reach the same server. `opencode api` reads the service registration and se
 <details>
 <summary>Is <code>@opencode-ai/sdk</code> a valid V2 client because it has a <code>./v2</code> export?</summary>
 
-No. It is the V1 package at version 1.17.3. The released V2 client is `@opencode/client` (2.4.5 upstream), and the embedded host is `@opencode/sdk`. Use the V1 package only for V1 work.
+No. It is the V1 package at version 1.17.3. The released V2 client is `@opencode/client` (2.4.6 upstream), and the embedded host is `@opencode/sdk`. Use the V1 package only for V1 work.
 </details>
 
 ## Cleanup
