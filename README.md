@@ -1,6 +1,6 @@
 # OpenCode Learning Lab
 
-[![CI](https://github.com/Mrakulis/opencode-learning-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Mrakulis/opencode-learning-lab/actions/workflows/ci.yml)
+[![CI](https://github.com/Mrakulis/opencode-learning-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Mrakulis/opencode-learning-lab/actions/workflows/ci.yml) [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa)](https://github.com/sponsors/Mrakulis)
 
 Interactive learning app for OpenCode 2.4.6 plus the full evidence-backed guide library.
 
