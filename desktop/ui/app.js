@@ -205,8 +205,8 @@ function renderDashboard() {
       <div class="progress-ring" style="--p:${pct}%"><div><strong>${pct}%</strong><span>${done} / ${total}</span></div></div>
     </div>
     <div class="grid stats" style="margin-top:14px">
-      <div class="card"><div class="stat">${state.catalog?.counts.operations ?? '—'}</div><div class="stat-label">API operations</div></div>
-      <div class="card"><div class="stat">${state.catalog?.counts.experimental ?? '—'}</div><div class="stat-label">Experimental operations</div></div>
+      <div class="card"><div class="stat">${state.catalog?.counts.operations ?? '-'}</div><div class="stat-label">API operations</div></div>
+      <div class="card"><div class="stat">${state.catalog?.counts.experimental ?? '-'}</div><div class="stat-label">Experimental operations</div></div>
       <div class="card"><div class="stat">${state.glossary.length}</div><div class="stat-label">Glossary terms</div></div>
       <div class="card"><div class="stat">${orderedModules().length}</div><div class="stat-label">Modules</div></div>
     </div>
@@ -647,7 +647,7 @@ async function renderKeys() {
   setHeader('System', 'Bring your own key');
   $('#view').innerHTML = `<div class="grid two">
     <div class="card"><div class="kicker">How it works</div><h2>Your key, your server</h2>
-      <p>Paste a provider API key and the Lab sends it straight to your local OpenCode server, which stores it in its own credential vault — the same store <code>/connect</code> in the TUI uses. The Lab never saves, logs, or displays the key after you submit, and this page only works on this machine (loopback).</p>
+      <p>Paste a provider API key and the Lab sends it straight to your local OpenCode server, which stores it in its own credential vault. It is the same store <code>/connect</code> in the TUI uses. The Lab never saves, logs, or displays the key after you submit, and this page only works on this machine (loopback).</p>
       <p>After saving, pick a model: <code>/models</code> in the TUI or <b>Settings → Models</b> in the OpenCode desktop app. Model lessons then use your server's default model. Alternatives: <code>opencode auth login</code> in a terminal, or an <code>{env:NAME}</code> reference in <code>opencode.json</code>.</p>
       <p class="evidence">Never commit keys, paste them into chats, or share screenshots showing them. Revoke a key at the provider if it leaks.</p></div>
     <div class="card"><div class="kicker">Add a key</div><h2>Provider API key</h2>
