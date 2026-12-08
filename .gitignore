@@ -4,3 +4,4 @@ target/
 dist/
 *.log
 docs/opencode-api-backups/
+launch-tweet-draft.md
