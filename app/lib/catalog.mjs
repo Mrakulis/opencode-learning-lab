@@ -93,10 +93,16 @@ export function listGuides() {
     .map((f) => ({ file: f, title: f.replace(/\.md$/, '') }));
 }
 
+// Normalize CRLF to LF so generated data (desktop/ui/data/*.json) is
+// byte-identical on Windows and Linux checkouts.
+function readTextLf(file) {
+  return fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+}
+
 export function readGuide(file) {
   const safe = path.basename(file);
   if (!safe.endsWith('.md')) throw new Error('Not a Markdown guide');
-  return fs.readFileSync(path.join(docsRoot, safe), 'utf8');
+  return readTextLf(path.join(docsRoot, safe));
 }
 
 export function listChangelogs() {
@@ -104,7 +110,7 @@ export function listChangelogs() {
   return fs.readdirSync(dir)
     .filter((f) => /^v2\.\d+\.\d+\.md$/.test(f))
     .map((f) => {
-      const text = fs.readFileSync(path.join(dir, f), 'utf8');
+      const text = readTextLf(path.join(dir, f));
       const title = (text.match(/^#\s+(.+)$/m) ?? [])[1] ?? f;
       const published = (text.match(/\*\*Published:\*\*\s*(\S+)/) ?? [])[1] ?? '';
       return { file: f, version: f.replace(/\.md$/, ''), title, published, text };
