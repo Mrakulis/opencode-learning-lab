@@ -99,7 +99,7 @@ Expected: the desktop session appears with a `ses_…` ID and its `location.dire
 <details>
 <summary>Is the installed desktop app version 2.4.5?</summary>
 
-No — it matches the current baseline: stable `2.4.6` (updated 2026-12-08 from beta `0.0.0-beta-19723`; CLI/server upgraded to 2.4.6 the same day). The desktop is a separate client with its own version, now at parity. While the desktop runs, the shared service may be served by its bundled CLI; after it closes, the PATH CLI serves. Both are 2.4.6, same port and database either way.
+No. It matches the current baseline: stable `2.4.6` (updated 2026-12-08 from beta `0.0.0-beta-19723`; CLI/server upgraded to 2.4.6 the same day). The desktop is a separate client with its own version, now at parity. While the desktop runs, the shared service may be served by its bundled CLI; after it closes, the PATH CLI serves. Both are 2.4.6, same port and database either way.
 </details>
 
 <details>
