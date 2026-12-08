@@ -229,8 +229,27 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+const quiet = process.env.LAB_QUIET === '1';
+let closing = false;
+async function shutdown() {
+  if (closing) return;
+  closing = true;
+  // Best-effort: remove disposable lab- state via the OpenCode server.
+  // This never stops the OpenCode service or touches non-lab sessions.
+  try { await Promise.race([cleanupLabState(), new Promise((resolve) => setTimeout(resolve, 3000))]); } catch {}
+  if (!quiet) console.log('Learning Lab stopped.');
+  server.close(() => process.exit(0));
+  server.closeAllConnections?.();
+  setTimeout(() => process.exit(0), 1500).unref?.();
+}
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGBREAK']) process.on(signal, shutdown);
+server.on('error', (error) => {
+  if (error.code === 'EADDRINUSE') {
+    console.error(`Port ${port} is already in use — the Learning Lab may already be running at http://127.0.0.1:${port} (or another app took the port).`);
+    process.exit(1);
+  }
+  throw error;
+});
 server.listen(port, '127.0.0.1', () => {
-  console.log(`OpenCode Learning Lab: http://127.0.0.1:${port}`);
-  console.log(`OpenCode server: ${baseUrl}`);
-  console.log(`Lab directory: ${labDir}`);
+  if (!quiet) console.log(`OpenCode Learning Lab: http://127.0.0.1:${port} (Ctrl+C to stop)`);
 });
