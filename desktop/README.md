@@ -49,7 +49,7 @@ The app source and bundled data are under 1 MB. Nearly all the disk use is the R
 
 ## Release builds
 
-`.github/workflows/release.yml` builds Windows, macOS (arm64 and x64), and Linux installers when you push a version tag, then uploads them to a GitHub release. Push the repo, create a tag like `v0.1.0`, and let Actions do the rest. Unsigned builds work; the operating systems will just warn about them.
+`.github/workflows/release.yml` builds Windows, macOS (arm64 and x64), and Linux installers when you push a version tag, then uploads them to a GitHub release. Push the repo, create a tag like `v0.1.0`, and let Actions do the rest. Unsigned builds work; the operating systems will just warn about them. Release builds also generate `src-tauri/licenses.html` with cargo-about (accepted-license list in `src-tauri/about.toml`) and bundle it into the installers as the third-party license notices. For local builds, regenerate it first: `cd desktop/src-tauri && cargo about generate about.hbs -o licenses.html` (requires `cargo install cargo-about --features cli`).
 
 For a clean macOS install, sign and notarize with an Apple Developer ID. For Windows SmartScreen, sign the NSIS installer. Both need your own certificates, not more code.
 

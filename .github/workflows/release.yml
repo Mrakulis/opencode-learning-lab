@@ -56,6 +56,12 @@ jobs:
         working-directory: desktop
         run: npm run data
 
+      - uses: taiki-e/install-action@cargo-about
+
+      - name: Generate third-party license notices
+        working-directory: desktop/src-tauri
+        run: cargo about generate about.hbs -o licenses.html
+
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

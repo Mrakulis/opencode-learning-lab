@@ -1,0 +1,21 @@
+# cargo-about configuration: licenses accepted for distribution in the
+# Tauri desktop installers. All entries are permissive (or, for MPL-2.0,
+# file-level copyleft satisfied by including these notices).
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "MPL-2.0",
+    "Unicode-DFS-2016",
+    "Unicode-3.0",
+    "CC0-1.0",
+    "Unlicense",
+    "BSL-1.0",
+    "MIT-0",
+    "0BSD",
+    "Apache-2.0 WITH LLVM-exception",
+    "CDLA-Permissive-2.0",
+]

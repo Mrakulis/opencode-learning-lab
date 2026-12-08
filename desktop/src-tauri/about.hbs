@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Third-party licenses — OpenCode Learning Lab</title></head>
+<body>
+<h1>Third-party licenses</h1>
+<p>OpenCode Learning Lab (Tauri desktop build) bundles the Rust crates listed
+below under their respective licenses. This file is generated with
+<a href="https://github.com/EmbarkStudios/cargo-about">cargo-about</a> from
+<code>Cargo.lock</code>; regenerate with
+<code>cargo about generate about.hbs -o licenses.html</code> in this directory.</p>
+{{#each licenses}}
+<section>
+<h2>{{name}}</h2>
+<p><strong>SPDX:</strong> {{id}}</p>
+<h3>Used by</h3>
+<ul>
+{{#each used_by}}<li>{{crate.name}} {{crate.version}}</li>
+{{/each}}</ul>
+<pre>{{text}}</pre>
+</section>
+{{/each}}
+</body>
+</html>
