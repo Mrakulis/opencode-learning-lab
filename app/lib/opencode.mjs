@@ -11,6 +11,7 @@ export const labDir = path.join(os.tmpdir(), 'opencode-api-lab');
 export const baseUrl = process.env.OPENCODE_URL ?? 'http://127.0.0.1:28894';
 
 export function getPassword() {
+  if (process.env.OPENCODE_PASSWORD) return process.env.OPENCODE_PASSWORD;
   if (!fs.existsSync(servicePath)) {
     throw new Error(`No OpenCode service registration at ${servicePath}. Start OpenCode first.`);
   }

@@ -14,6 +14,8 @@ Open **http://127.0.0.1:4173**.
 
 Stop with **Ctrl+C** in the server terminal (or close its window). Exiting the Lab never stops your OpenCode server or sessions — it only closes the Lab web server and cleans up `lab-` state. Set `LAB_QUIET=1` before starting to silence the startup line (and skip auto-opening your browser; `LAB_NO_OPEN=1` skips only the browser).
 
+For a no-touch first run, use the root `start-lab-sandbox.ps1` launcher instead: it runs the Lab against an isolated throwaway server (own temp home/DB/config/password, deleted on exit) — see the root README.
+
 Optional:
 
 ```powershell
