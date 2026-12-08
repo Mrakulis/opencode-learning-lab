@@ -2,7 +2,7 @@
 
 **Decision:** Treat every `/api/experimental/*` route and every `experimental` or `voice` tag operation as a lab feature, not a production contract. Learn them read-only first, use a disposable session/blob/automation for writes, and record the version and gate in [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md). A 403 or 400 is evidence about a gate, not a broken install.
 
-**Verified:** 2026-12-08 against OpenCode 2.4.6 (labs re-run; originally verified on 2.4.5). The installed API surface has **91 experimental operations** across 21 capability groups, arranged into eight runnable labs. Read-only calls and the session, blob, automation, and text-generation labs below were executed. (The published 2.4.6 schema lists 2 more MCP-app operations that this server does not expose — see Lab 4.)
+**Verified:** 2026-12-08 against OpenCode 2.4.6 (labs re-run; originally verified on 2.4.5). The installed API surface has **91 experimental operations** across 21 capability groups, arranged into eight runnable labs. Read-only calls and the session, blob, automation, and text-generation labs below were executed. (The published 2.4.6 schema lists 2 more MCP-app operations that this server does not expose; see Lab 4.)
 
 ## Learning outcomes
 
@@ -168,7 +168,7 @@ opencode api get /api/mcp | ConvertFrom-Json |
 opencode api get "/api/experimental/client-mcp?name=docs"
 ```
 
-Expected: seven configured MCP servers with statuses such as `connected` or `needs_auth`; the client-MCP call returns **400** because a plain GET is not a client transport (name/ticket/WebSocket are required). That is the contract, not a bug. The published 2.4.6 schema also lists `POST /api/experimental/mcp/{server}/app/resource` and `/app/call`; this server returns 404 for them (upstream-only at this baseline — verified 2026-12-08).
+Expected: seven configured MCP servers with statuses such as `connected` or `needs_auth`; the client-MCP call returns **400** because a plain GET is not a client transport (name/ticket/WebSocket are required). That is the contract, not a bug. The published 2.4.6 schema also lists `POST /api/experimental/mcp/{server}/app/resource` and `/app/call`; this server returns 404 for them (upstream-only at this baseline, verified 2026-12-08).
 
 | Route | Effect | Safe lab? |
 | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 **Purpose:** answer two questions: which features work in the installed build, and what to re-check when updating the learning tool. Markdown is the source of truth; `docs/opencode-api/openapi.json` is the authoritative operation list for the current version.
 
-**Baseline:** OpenCode CLI/server/desktop **2.4.6**, schema SHA-256 `3A77FEEFCF158F87FD43973E29622A060057BB5052C133E10E4F2561FD0A6490`, 207 operations / 168 paths / 612 schemas (installed snapshot; published schema: 209 / 170 / 601 — see changelog notes). Last checked **2026-12-08** (2.4.6 baseline bump; backup `2026-12-08T214215Z`).
+**Baseline:** OpenCode CLI/server/desktop **2.4.6**, schema SHA-256 `3A77FEEFCF158F87FD43973E29622A060057BB5052C133E10E4F2561FD0A6490`, 207 operations / 168 paths / 612 schemas (installed snapshot; published schema: 209 / 170 / 601, see changelog notes). Last checked **2026-12-08** (2.4.6 baseline bump; backup `2026-12-08T214215Z`).
 
 ## Legend
 
@@ -177,4 +177,4 @@ When updating the learning tool, work in this order. Do the backup first (README
 
 
 
-**VS Code sidebar source note:** the sidebar cells were checked against the supplied read-only source tree at `D:\_Code\Opencode2 VS Code Extention` (version 1.24.9) plus the installed manifest. Source layout/labels are verified and the live sidebar was driven on 2026-12-08 (expanded via `OpenCode: Focus Sidebar`; Working status, tool feed, and composer chips pixel-verified) — the `?` menu drawer contents remain source-verified only. The installed 1.24.9 manifest has 18 commands; the source tree has 20 (two Unreleased commands), so source-only commands remain `UNVERIFIED` for the installed build.
+**VS Code sidebar source note:** the sidebar cells were checked against the supplied read-only source tree at `D:\_Code\Opencode2 VS Code Extention` (version 1.24.9) plus the installed manifest. Source layout/labels are verified and the live sidebar was driven on 2026-12-08 (expanded via `OpenCode: Focus Sidebar`; Working status, tool feed, and composer chips pixel-verified. The `?` menu drawer contents remain source-verified only. The installed 1.24.9 manifest has 18 commands; the source tree has 20 (two Unreleased commands), so source-only commands remain `UNVERIFIED` for the installed build.

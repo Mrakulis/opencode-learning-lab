@@ -362,7 +362,7 @@ export const glossary = [
     term: 'PTY',
     aka: 'pseudo-terminal',
     short: 'A shell that a program can drive as if it were a terminal.',
-    body: 'A PTY lets OpenCode run interactive programs, not just single commands. The persistent PTY feature keeps a shell session alive between calls. It is experimental on this build.',
+    body: 'A PTY keeps a live terminal session open so OpenCode can run interactive programs and react to their output. The persistent PTY feature keeps a shell session alive between calls. It is experimental on this build.',
     see: ['terminal', 'shell'],
   },
   {

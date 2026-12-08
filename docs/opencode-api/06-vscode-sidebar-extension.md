@@ -2,7 +2,7 @@
 
 **Decision:** Use the installed extension `mrakulis.opencode2-vscode-gui` when you want the same server-backed sessions drawn in a VS Code sidebar. It is an independent client built on `@opencode/client` 2.x, not a fork and not the official OpenCode terminal extension.
 
-**Evidence:** installed manifest at `~/.vscode/extensions/mrakulis.opencode2-vscode-gui-1.24.9/package.json` plus the supplied read-only source tree at `D:\_Code\Opencode2 VS Code Extention` (version 1.24.9, with an `Unreleased` changelog section). The source proves layout, labels, commands, settings, and shortcuts; the live UI was driven on 2026-12-08 (secondary sidebar expanded via **OpenCode: Focus Sidebar**; header status, tool feed, composer chips, and Steer/Queue pixel-verified) — drawer contents and the `?` menu remain source-verified.
+**Evidence:** installed manifest at `~/.vscode/extensions/mrakulis.opencode2-vscode-gui-1.24.9/package.json` plus the supplied read-only source tree at `D:\_Code\Opencode2 VS Code Extention` (version 1.24.9, with an `Unreleased` changelog section). The source proves layout, labels, commands, settings, and shortcuts; the live UI was driven on 2026-12-08 (secondary sidebar expanded via **OpenCode: Focus Sidebar**; header status, tool feed, composer chips, and Steer/Queue pixel-verified. Drawer contents and the `?` menu remain source-verified.
 
 **Source-vs-installed warning:** the installed 1.24.9 manifest has **18 commands**; the source tree at the same version contains **20** (`opencode2.cycleAgent` and `opencode2.focusComposer` are source-only in the Unreleased work). The three keybindings are the same in both. Teach the installed 18; treat source-only commands as upcoming, not available.
 

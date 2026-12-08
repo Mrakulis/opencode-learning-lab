@@ -365,7 +365,7 @@ export const curriculum = [
       { title: 'Pass a location', detail: 'Create a session with `location.directory` set to the lab path.' },
       { title: 'Compare', detail: 'The session location must match the lab, not the server default.' },
     ],
-    watchFor: ['A path typo silently creates a session somewhere else. Compare the resolved path, not just the last folder name.'],
+    watchFor: ['A path typo silently creates a session somewhere else. Compare the resolved path rather than the last folder name.'],
     selfCheck: [
       { q: 'Can one server hold sessions from two folders?', a: 'Yes. Each session still belongs to one location.' },
       { q: 'Why does the lab pass a location explicitly?', a: 'To avoid depending on whatever folder the server chose at startup.' },
@@ -573,7 +573,7 @@ export const curriculum = [
     concepts: ['session', 'reference', 'attachment', 'context-window'],
     steps: [
       { title: 'State the goal', detail: 'Say what should be true when the task is done, not only what to do first.' },
-      { title: 'Point at the evidence', detail: 'Use @ to attach the file or folder the task concerns. Attach the test, not just the source.' },
+      { title: 'Point at the evidence', detail: 'Use @ to attach the file or folder the task concerns. Attach the test alongside the source.' },
       { title: 'Name the constraint', detail: 'Say what must not change: public API, schema, formatting, dependencies.' },
       { title: 'Ask for a plan first', detail: 'For a larger task, ask the plan agent to outline steps before editing anything.' },
       { title: 'Verify the result', detail: 'Ask it to run the test or the build. Read the output instead of trusting the summary.' },

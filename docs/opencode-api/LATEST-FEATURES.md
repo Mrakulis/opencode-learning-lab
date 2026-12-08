@@ -1,7 +1,7 @@
 # Latest-feature audit
 
 **Audit time:** `2026-12-08T02:09:54Z` (initial); verification completion pass 2026-12-08 evening UTC (backup `2026-12-08T205912Z`)
-**Verdict:** The installed CLI/server/desktop baseline is `2.4.6` (all clients upgraded/updated 2026-12-08; npm latest is also 2.4.6). The installed schema lists 207 operations; the published schema lists 209 — the 2 MCP-app additions are published-only (installed server returns 404). All **91 installed experimental operations** are covered by guide 10, with gates and side effects recorded in `FEATURE-MATRIX.md`. Verification completion + baseline bump passes (2026-12-08): labs and the guide 04 example re-run on 2.4.6; TUI home re-verified on 2.4.6 (session list/palette pixel-verified on 2.4.5); VS Code sidebar and desktop home/settings pixel-verified; `/wait` rechecked at 204. Remaining gaps are deep GUI flows not driven (drawers, permission cards, browser/diff panes) and unrun gated/costly executions.
+**Verdict:** The installed CLI/server/desktop baseline is `2.4.6` (all clients upgraded/updated 2026-12-08; npm latest is also 2.4.6). The installed schema lists 207 operations; the published schema lists 209. The 2 MCP-app additions are published-only (installed server returns 404). All **91 installed experimental operations** are covered by guide 10, with gates and side effects recorded in `FEATURE-MATRIX.md`. Verification completion + baseline bump passes (2026-12-08): labs and the guide 04 example re-run on 2.4.6; TUI home re-verified on 2.4.6 (session list/palette pixel-verified on 2.4.5); VS Code sidebar and desktop home/settings pixel-verified; `/wait` rechecked at 204. Remaining gaps are deep GUI flows not driven (drawers, permission cards, browser/diff panes) and unrun gated/costly executions.
 
 ## Sources retrieved
 
@@ -87,14 +87,14 @@ All 207 installed operations are **installed-verified** in the sense that they a
 | Desktop features (Question UI, parallel tabs, browser) | installed-verified for home/session-list/settings surfaces (stable 2.4.6 client, pixel-verified 2026-12-08); browser pane and diff commenting not driven | Guide 08 recaptured for stable 2.4.6 (replaces beta 0.0.0-beta-19723); CLI/server upgraded to 2.4.6 same day |
 | VS Code sidebar commands/settings | installed-verified in manifest; live sidebar pixel-verified 2026-12-08 (header/feed/composer) | Guide 06; `?` menu groups remain source-verified |
 | Console, Cloudflare hosting, harnesses, enterprise/policies | upstream documentation, not installed client features | Not presented as local behavior; client selection points to the relevant guide |
-| `POST /experimental/session/{id}/wait` | installed-verified (recheck) | Returned 204 on an idle lab session 2026-12-08, matching docs; first capture's 404 not reproduced — guides 03 and 10 still use execution events |
+| `POST /experimental/session/{id}/wait` | installed-verified (recheck) | Returned 204 on an idle lab session 2026-12-08, matching docs; first capture's 404 not reproduced. Guides 03 and 10 still use execution events. |
 | Artifacts / machines | **gated** | Live 403: `experimental.artifacts` / `experimental.machines` (both boolean in config schema); guide 10 records the gate |
 | V1 `@opencode-ai/sdk` `./v2` exports | installed-verified (structure) | Package 1.17.3 exports `./v2`, `./v2/client`, `./v2/gen/client`, `./v2/server` all resolve to existing files (checked 2026-12-08); not exercised as a V2 client; not recommended |
 | Generated schema alias names | changed | No user-facing behavior change; counts differ |
 
 ## New / changed / removed features
 
-- **New operations:** none at initial capture; since the 2.4.6 bump the installed snapshot gains the 2 session-context operations (published schema additionally lists 2 MCP-app operations not installed).
+- **New operations:** none at initial capture; since the 2.4.6 bump the installed snapshot gains the 2 session-context operations (published schema also lists 2 MCP-app operations not installed).
 - **Removed operations:** none.
 - **Changed operations:** none detected in path/method/operation ID for the installed subset.
 - **Changed documentation:** official docs now describe `@opencode/client`, `@opencode/sdk`, the Workerd profile, Basic auth with `OPENCODE_PASSWORD`, V2 permissions arrays, one global `cli.json`, and a 2.4.5 desktop Question UI. This refresh added guide 10 (all 91 installed experimental operations at the 2.4.6 bump) and `FEATURE-MATRIX.md` (version/status/update map).

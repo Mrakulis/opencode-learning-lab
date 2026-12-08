@@ -21,8 +21,8 @@
 | Publisher | `OpenCode` | executable version info |
 | Bundled CLI | `resources\opencode-cli.exe`, reports `opencode v2.4.6`; while the app runs, the shared service may be served by `%APPDATA%\ai.opencode.desktop\cli\2.4.6-x64\opencode-cli.exe` | direct `--version`; `/api/info` observed `2.4.6` with desktop running, `2.4.5` after close |
 | Update source | `https://opencode.ai/update/api/latest/desktop/opencode/`, channel `latest` | `resources\app-update.yml` |
-| Current official desktop | 2.4.6 (2026-12-08) — matches installed | `https://opencode.ai/desktop` changelog and update metadata |
-| UI inspected? | Yes — home list + Settings captured 2026-12-08; deep flows not driven | window captures (kept outside docs/) |
+| Current official desktop | 2.4.6 (2026-12-08); matches installed | `https://opencode.ai/desktop` changelog and update metadata |
+| UI inspected? | Yes: home list + Settings captured 2026-12-08; deep flows not driven | window captures (kept outside docs/) |
 
 This is the **stable-channel** install (updated 2026-12-08 with approval from the former beta `0.0.0-beta-19723`, which was removed). The desktop client (2.4.6) is at parity with the CLI/server baseline (2.4.6); it lists the shared server's sessions correctly, and while it runs the shared service may be served by its bundled CLI (same version). Any further software update requires separate approval, followed by a fresh capture.
 
@@ -60,7 +60,7 @@ Sources are official announcements plus the 2026-12-08 local captures noted abov
 ## Progressive desktop lesson
 
 1. **Confirm the build before trusting the UI.** Open the install directory and check `OpenCode Beta.exe` version, or run the bundled CLI's `--version`. Expected here: `0.0.0-beta-19723`.
-2. **Start the app.** Launch `OpenCode.exe` (stable 2.4.6; verified 2026-12-08 — a maximized `OpenCode` window; closing a stale restored tab revealed the session-list home).
+2. **Start the app.** Launch `OpenCode.exe` (stable 2.4.6; verified 2026-12-08: a maximized `OpenCode` window; closing a stale restored tab revealed the session-list home).
 3. **Choose or confirm the workspace.** The home view groups sessions under **Projects**; after creating or opening a session, confirm the location through the API: `GET /api/session?limit=5` shows `location.directory` (verified).
 4. **Connect and authenticate.** The desktop client connects to the shared service on its own (the home list showed live server sessions, including the current one, on 2026-12-08); confirm the endpoint anytime with `opencode service status`.
 5. **Create a session and send a prompt.** `UNVERIFIED (UI not inspected)`. The resulting session is server-backed and has a `ses_…` ID.
@@ -99,7 +99,7 @@ Expected: the desktop session appears with a `ses_…` ID and its `location.dire
 <details>
 <summary>Is the installed desktop app version 2.4.5?</summary>
 
-No — it matches the current baseline: stable `2.4.6` (updated 2026-12-08 from beta `0.0.0-beta-19723`; CLI/server upgraded to 2.4.6 the same day). The desktop is a separate client with its own version, now at parity. While the desktop runs, the shared service may be served by its bundled CLI; after it closes, the PATH CLI serves — both 2.4.6, same port and database either way.
+No — it matches the current baseline: stable `2.4.6` (updated 2026-12-08 from beta `0.0.0-beta-19723`; CLI/server upgraded to 2.4.6 the same day). The desktop is a separate client with its own version, now at parity. While the desktop runs, the shared service may be served by its bundled CLI; after it closes, the PATH CLI serves. Both are 2.4.6, same port and database either way.
 </details>
 
 <details>
