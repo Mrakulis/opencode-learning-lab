@@ -10,7 +10,7 @@ node app/server.mjs
 
 Open **http://127.0.0.1:4173**.
 
-Stop it with **Ctrl+C** in that terminal (or close the window). Stopping the Lab only closes its own web server — your OpenCode server and sessions keep running, and leftover `lab-` state is cleaned up on exit. Set `LAB_QUIET=1` before starting to silence the startup line; if the port is already taken, the Lab says so instead of crashing.
+Stop it with **Ctrl+C** in that terminal (or close the window). Stopping the Lab only closes its own web server — your OpenCode server and sessions keep running, and leftover `lab-` state is cleaned up on exit. Set `LAB_QUIET=1` before starting to silence the startup line (and skip auto-opening your browser; `LAB_NO_OPEN=1` skips only the browser); if the port is already taken, the Lab says so instead of crashing.
 
 The app reads the live OpenCode server, covers all 207 API operations / 91 experimental operations, auto-grades safe labs, and keeps progress locally. See [`app/README.md`](app/README.md).
 

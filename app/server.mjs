@@ -1,6 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { appRoot, baseUrl, call, getPassword, labDir, cleanupLabState } from './lib/opencode.mjs';
 import { buildCatalog, listChangelogs, listGuides, readGuide } from './lib/catalog.mjs';
@@ -252,4 +253,11 @@ server.on('error', (error) => {
 });
 server.listen(port, '127.0.0.1', () => {
   if (!quiet) console.log(`OpenCode Learning Lab: http://127.0.0.1:${port} (Ctrl+C to stop)`);
+  if (!quiet && process.env.LAB_NO_OPEN !== '1') {
+    const url = `http://127.0.0.1:${port}`;
+    const cmd = process.platform === 'darwin' ? ['open', url]
+      : process.platform === 'win32' ? ['cmd', '/c', 'start', '', url]
+      : ['xdg-open', url];
+    try { spawn(cmd[0], cmd.slice(1), { detached: true, stdio: 'ignore' }).unref(); } catch {}
+  }
 });
