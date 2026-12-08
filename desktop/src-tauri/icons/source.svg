@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Original OpenCode Learning Lab icon master.
+       Twin upward chevrons ("rising steps" / layered learning) in amber and teal
+       on deep navy. Drawn programmatically (System.Drawing) for the raster set;
+       this SVG is the vector master of record. -->
+  <rect width="1024" height="1024" rx="225" fill="#0f172a"/>
+  <polyline points="266,480 512,320 758,480" fill="none" stroke="#f59e0b" stroke-width="75" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="266,670 512,510 758,670" fill="none" stroke="#2dd4bf" stroke-width="75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

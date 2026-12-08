@@ -29,3 +29,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Original artwork
+
+The application icon (`desktop/src-tauri/icons/`, vector master `source.svg`)
+is original artwork created for this project — twin upward chevrons on navy —
+and is distributed under the MIT License above. It replaced a placeholder
+upstream-style mark before the first public release; no upstream artwork is
+included in this repository.
