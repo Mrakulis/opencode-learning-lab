@@ -482,9 +482,9 @@ function renderCatalog() {
   const tags = state.catalog.tags.map((tag) => `<option value="${esc(tag.name)}" ${filter.tag === tag.name ? 'selected' : ''}>${esc(tag.name)} (${tag.count})</option>`).join('');
   $('#view').innerHTML = `
     <div class="filters">
-      <input class="input wide" id="catalog-search" placeholder="Search path, operation ID, tag, summary" value="${esc(filter.search)}">
-      <select class="select" id="catalog-method">${['ALL', 'GET', 'POST', 'PUT', 'PATCH', 'DELETE'].map((method) => `<option ${filter.method === method ? 'selected' : ''}>${method}</option>`).join('')}</select>
-      <select class="select" id="catalog-tag"><option value="ALL">All tags</option>${tags}</select>
+      <input class="input wide" id="catalog-search" aria-label="Search operations" placeholder="Search path, operation ID, tag, summary" value="${esc(filter.search)}">
+      <select class="select" id="catalog-method" aria-label="Filter by method">${['ALL', 'GET', 'POST', 'PUT', 'PATCH', 'DELETE'].map((method) => `<option ${filter.method === method ? 'selected' : ''}>${method}</option>`).join('')}</select>
+      <select class="select" id="catalog-tag" aria-label="Filter by tag"><option value="ALL">All tags</option>${tags}</select>
       <label class="check"><input type="checkbox" id="catalog-exp" ${filter.experimental ? 'checked' : ''}> experimental only</label>
       <span class="pill">${ops.length} shown</span>
     </div>
@@ -651,16 +651,16 @@ async function renderKeys() {
       <p>After saving, pick a model: <code>/models</code> in the TUI or <b>Settings → Models</b> in the OpenCode desktop app. Model lessons then use your server's default model. Alternatives: <code>opencode auth login</code> in a terminal, or an <code>{env:NAME}</code> reference in <code>opencode.json</code>.</p>
       <p class="evidence">Never commit keys, paste them into chats, or share screenshots showing them. Revoke a key at the provider if it leaks.</p></div>
     <div class="card"><div class="kicker">Add a key</div><h2>Provider API key</h2>
-      <div class="filters"><input id="byok-filter" class="input wide" type="search" placeholder="Filter providers…" autocomplete="off"></div>
+      <div class="filters"><input id="byok-filter" class="input wide" type="search" aria-label="Filter providers" placeholder="Filter providers…" autocomplete="off"></div>
       <div style="height:10px"></div>
       <select id="byok-provider" class="select wide" size="10" aria-label="Provider"><option value="">Loading providers…</option></select>
       <div style="height:10px"></div>
-      <input id="byok-key" class="input wide" type="password" placeholder="Paste API key" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <input id="byok-key" class="input wide" type="password" aria-label="API key" placeholder="Paste API key" autocomplete="off" autocapitalize="none" spellcheck="false">
       <div style="height:10px"></div>
-      <input id="byok-label" class="input wide" type="text" placeholder="Label (optional, e.g. Work account)" maxlength="80" autocomplete="off">
+      <input id="byok-label" class="input wide" type="text" aria-label="Key label (optional)" placeholder="Label (optional, e.g. Work account)" maxlength="80" autocomplete="off">
       <div style="height:12px"></div>
       <div class="filters"><button class="button primary" id="byok-submit">Save key to server</button></div>
-      <div id="byok-result" class="evidence" style="margin-top:12px">Not submitted yet.</div></div>
+      <div id="byok-result" class="evidence" role="status" style="margin-top:12px">Not submitted yet.</div></div>
   </div>`;
   const selectEl = $('#byok-provider');
   const filterEl = $('#byok-filter');
@@ -782,6 +782,7 @@ async function toggleEvents() {
 function router() {
   const hash = decodeURIComponent(location.hash.replace(/^#\/?/, '')) || 'dashboard';
   const [route, arg] = hash.split('/');
+  if (route === 'view') { $('#view')?.focus({ preventScroll: false }); return; }
   const nav = { dashboard: 'dashboard', course: 'course', path: 'course', lesson: 'course', map: 'map', glossary: 'glossary', catalog: 'catalog', coverage: 'coverage', 'docs-index': 'docs-index', explorer: 'explorer', changelogs: 'changelogs', matrix: 'matrix', guides: 'guides', settings: 'settings', keys: 'keys' }[route] ?? 'dashboard';
   renderNav(nav);
   if (route === 'dashboard') return renderDashboard();
