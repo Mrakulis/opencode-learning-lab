@@ -195,7 +195,7 @@ export function createLessons(platform) {
 
   const orientationLessons = [
     guideLesson('install-check', 'Check your install', 'First runs', 'Verify the CLI, the server, the desktop app, and the extension before learning commands.', tag('server', 'client'), [
-      'I ran `opencode --version` and saw 2.4.5.',
+      'I ran `opencode --version` and saw 2.4.6.',
       'I ran `opencode service status` and saw a running URL.',
       'I know whether the desktop app is installed and which build it is.',
       'I know whether the VS Code extension is installed and its version.',
@@ -231,7 +231,7 @@ export function createLessons(platform) {
     guideLesson('terminal-basics', 'Terminal basics', 'Start here', 'Open a terminal, change folder, run a command, and stop it.', tag('terminal'), [
       'I opened a terminal and printed the current folder.',
       'I listed files and changed into a test folder.',
-      'I ran `opencode --version` and saw 2.4.5.',
+      'I ran `opencode --version` and saw 2.4.6.',
       'I stopped a running command with Ctrl+C.',
     ], [{ label: 'CLI intro', url: 'https://opencode.ai/docs/cli/' }]),
     guideLesson('http-json-basics', 'HTTP, JSON, and APIs', 'Start here', 'Read a request and a response without a networking background.', tag('api'), [
@@ -285,11 +285,11 @@ export function createLessons(platform) {
   ];
 
   const coreLessons = [
-    { id: 'auth', title: 'Server identity and auth', group: 'Core', mode: 'auto', goal: 'Prove the server is 2.4.5 and that Basic auth is required.', covers: tag('server'), async run() {
+    { id: 'auth', title: 'Server identity and auth', group: 'Core', mode: 'auto', goal: 'Prove the server is 2.4.6 and that Basic auth is required.', covers: tag('server'), async run() {
       const unauth = await p.call('GET', '/api/info', undefined, { authenticated: false });
       const info = await p.ok('GET', '/api/info');
       assert(unauth.status === 401, `unauthenticated status ${unauth.status}`);
-      assert(info.version === '2.4.5', `version ${info.version}`);
+      assert(info.version === '2.4.6', `version ${info.version}`);
       return [`unauthenticated → 401`, `authenticated → ${info.version}`, `urls: ${info.urls.length}`];
     } },
     { id: 'location', title: 'Locations and isolation', group: 'Core', mode: 'auto', goal: 'Create a session at an explicit location and compare it with the server default.', covers: tag('location'), async run() {
@@ -360,15 +360,15 @@ export function createLessons(platform) {
       { label: 'Commands', url: 'https://opencode.ai/docs/cli/commands/' },
     ]),
     guideLesson('desktop', 'Your first session in the desktop app', 'Clients', 'Open a workspace, run two agents in parallel tabs, and review a diff.', tag('desktop'), [
-      'Confirm the installed build: OpenCode Beta 0.0.0-beta-19723. Official 2.4.5 is a different line.',
-      'Launch OpenCode Beta.exe and open a workspace.',
+      'Confirm the installed build: OpenCode stable 2.4.6 (OpenCode.exe).',
+      'Launch OpenCode.exe and open a workspace.',
       'Confirm the endpoint with opencode service status; authenticate with the server credentials.',
       'Create a session and send a prompt; confirm a ses_ ID.',
       'Run several agents in parallel tabs and jump between them as they finish.',
       'Review a diff, comment on a line, and open the built-in browser beside the agent.',
-      'Answer a permission/question; the 2.4.5 Question UI is upstream, not installed beta.',
+      'Answer a permission/question; the Question UI lives under Settings → Experimental in the installed stable 2.4.6 (dock labels not driven).',
       'Confirm sessions are server-backed and cross-device by listing them through the API.',
-      'Open Settings; 2.4.5 names Settings > Experimental, but installed-beta labels are UNVERIFIED.',
+      'Open Settings; the stable 2.4.6 Settings pages were pixel-verified (nav incl. Experimental).',
       'Check resources/app-update.yml; do not upgrade the app without separate approval.',
     ], [
       { label: 'Desktop', url: 'https://opencode.ai/desktop' },

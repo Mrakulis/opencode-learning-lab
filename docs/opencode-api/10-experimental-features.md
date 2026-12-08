@@ -140,7 +140,7 @@ $body = @{ prompt = 'Reply with exactly: exp' } | ConvertTo-Json -Compress
 opencode api experimental.generate.text --data $body
 ```
 
-Expected: `{"data":{"text":"exp"}}`. The request can include `model: { providerID, modelID }`; omitted, the server default is used. This is a direct model call, not a session, so there is no session to delete. Cost is provider-dependent; use a free/local model if you need zero cost.
+Expected: `{"data":{"text":"exp"}}`. The request can include `model: { providerID, id }` (both required by `Model.Ref`); omitted, the server default is used. This is a direct model call, not a session, so there is no session to delete. Cost is provider-dependent; use a free/local model if you need zero cost.
 
 ### Image, video, and decisions (schema only here)
 

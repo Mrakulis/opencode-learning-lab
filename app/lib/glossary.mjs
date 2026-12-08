@@ -42,7 +42,7 @@ export const glossary = [
     id: 'desktop-app',
     term: 'Desktop app',
     short: 'The windowed OpenCode client with tabs, diffs, and a built-in browser.',
-    body: 'The desktop app is a separate download from the CLI. It connects to the same server, so sessions created there can be opened from other clients. The installed build on this machine is a beta and differs from the official 2.4.5 line.',
+    body: 'The desktop app is a separate download from the CLI. It connects to the same server, so sessions created there can be opened from other clients. The installed build on this machine is the stable 2.4.6 desktop.',
     see: ['client', 'session'],
   },
   {
@@ -397,14 +397,14 @@ export const glossary = [
     id: 'experimental',
     term: 'Experimental',
     short: 'An unstable API surface that may change without notice.',
-    body: 'On this build, an operation is experimental when its path starts with `/api/experimental/` or its tag is `experimental` or `voice`. These 89 operations are worth learning, but not worth building a production contract on.',
+    body: 'On this build, an operation is experimental when its path starts with `/api/experimental/` or its tag is `experimental` or `voice`. These 91 operations are worth learning, but not worth building a production contract on.',
     see: ['gate'],
   },
   {
     id: 'version',
     term: 'Version',
-    short: 'The release number of a component, such as 2.4.5.',
-    body: 'OpenCode components version separately: the CLI and server, the desktop app, and the VS Code extension. A guide captured against 2.4.5 can be wrong on 2.5.0. Always compare the version before trusting a command or a route.',
+    short: 'The release number of a component, such as 2.4.6.',
+    body: 'OpenCode components version separately: the CLI and server, the desktop app, and the VS Code extension. A guide captured against 2.4.6 can be wrong on 2.5.0. Always compare the version before trusting a command or a route.',
     see: ['opencode', 'sdk'],
   },
   {

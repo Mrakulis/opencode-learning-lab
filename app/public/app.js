@@ -616,7 +616,7 @@ function renderChangelogs() {
   const [first] = state.changelogs;
   $('#view').innerHTML = `
     <div class="grid two">
-      <div class="card"><div class="kicker">Archive</div><h2>${state.changelogs.length} public V2 releases</h2><p>v2.2.0 through v2.4.5 from the official feed. Beta builds before v2.2 have no feature notes.</p><div id="changelog-list" class="grid" style="margin-top:12px">${state.changelogs.map((item) => `<button class="button ghost small" data-changelog="${esc(item.file)}" style="text-align:left">${esc(item.version)} · ${esc(item.title)}</button>`).join('')}</div></div>
+      <div class="card"><div class="kicker">Archive</div><h2>${state.changelogs.length} public V2 releases</h2><p>v2.2.0 through v2.4.6 from the official feed. Beta builds before v2.2 have no feature notes.</p><div id="changelog-list" class="grid" style="margin-top:12px">${state.changelogs.map((item) => `<button class="button ghost small" data-changelog="${esc(item.file)}" style="text-align:left">${esc(item.version)} · ${esc(item.title)}</button>`).join('')}</div></div>
       <div class="card"><div id="changelog-reader" class="markdown">${first ? markdown(first.text) : 'No changelogs'}</div></div>
     </div>`;
   $('#changelog-list').addEventListener('click', (event) => {

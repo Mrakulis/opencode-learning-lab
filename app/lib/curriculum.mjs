@@ -123,7 +123,7 @@ export const curriculum = [
       { title: 'Open a terminal', detail: 'Windows: Windows Terminal or PowerShell. macOS: Terminal. Linux: your usual terminal.' },
       { title: 'Check the folder', detail: 'Run `pwd` on macOS or Linux, `Get-Location` in PowerShell. This folder becomes the session location when you launch OpenCode there.' },
       { title: 'List the files', detail: 'Run `ls` or `dir`. If your project is not here, `cd` into it first.' },
-      { title: 'Run something harmless', detail: 'Run `opencode --version`. You should see v2.4.5. That is a program printing text, nothing more.' },
+      { title: 'Run something harmless', detail: 'Run `opencode --version`. You should see v2.4.6. That is a program printing text, nothing more.' },
       { title: 'Stop a program', detail: 'Press Ctrl+C. This cancels the current command and returns you to the prompt.' },
     ],
     watchFor: [
@@ -147,7 +147,7 @@ export const curriculum = [
     steps: [
       { title: 'Read a request', detail: '`GET /api/info` means "read the info resource". `POST /api/session` means "create a session".' },
       { title: 'Read a response', detail: 'The server answers with a number such as 200, then a body. The body is often JSON.' },
-      { title: 'Find a field', detail: 'In `{ "version": "2.4.5" }`, the field `version` holds the text `2.4.5`.' },
+      { title: 'Find a field', detail: 'In `{ "version": "2.4.6" }`, the field `version` holds the text `2.4.6`.' },
       { title: 'Send one yourself', detail: 'Open the API explorer page in this app and run `GET /api/info`. You do not need curl.' },
     ],
     watchFor: [
@@ -220,15 +220,15 @@ export const curriculum = [
     ],
     concepts: ['opencode', 'server', 'tui', 'desktop-app', 'sidebar'],
     steps: [
-      { title: 'Check the CLI', detail: 'Run `opencode --version`. This capture expects `opencode v2.4.5`.' },
+      { title: 'Check the CLI', detail: 'Run `opencode --version`. This capture expects `opencode v2.4.6`.' },
       { title: 'Check the service', detail: 'Run `opencode service status`. You want a URL and a running state, usually `http://127.0.0.1:28894`.' },
-      { title: 'Find the desktop app', detail: 'Look for OpenCode in your applications. This machine has a beta, which is a different line from the official 2.4.5 desktop.' },
+      { title: 'Find the desktop app', detail: 'Look for OpenCode in your applications. This machine has the stable 2.4.6 desktop (updated from beta).' },
       { title: 'Check the extension', detail: 'Open VS Code, open Extensions, and search for the OpenCode sidebar. This machine has `mrakulis.opencode2-vscode-gui` 1.24.9.' },
       { title: 'Do not upgrade mid-course', detail: 'If something is missing, install only that piece from its official page, then refresh this course so the catalog matches.' },
     ],
     watchFor: [
       'The extension version and the CLI version are separate numbers. A gap is normal.',
-      'The installed desktop beta may not match the official desktop screenshots in the guide.',
+      'Deep desktop flows (browser pane, diff commenting) were not driven; labels there remain unverified.',
     ],
     selfCheck: [
       { q: 'The CLI works but the desktop app is missing. Is the install broken?', a: 'No. The desktop app is a separate download. The CLI and server are enough for the TUI and API.' },
@@ -280,7 +280,7 @@ export const curriculum = [
     ],
     concepts: ['desktop-app', 'session', 'permission', 'diff', 'project'],
     steps: [
-      { title: 'Confirm which build you have', detail: 'This machine has OpenCode Beta 0.0.0-beta-19723. Official 2.4.5 desktop is a different line.' },
+      { title: 'Confirm which build you have', detail: 'This machine has the stable OpenCode desktop 2.4.6 (updated from beta `0.0.0-beta-19723`).' },
       { title: 'Open a workspace', detail: 'Choose a test folder. The workspace is the location for sessions you create here.' },
       { title: 'Create a session', detail: 'Send a small prompt. Watch the tool cards and the diff preview as the agent works.' },
       { title: 'Open a second tab', detail: 'Start another session and give it a different task. Switch tabs while both run.' },
@@ -290,7 +290,7 @@ export const curriculum = [
     ],
     watchFor: [
       'Two agents editing the same file will conflict. Use separate folders or worktrees.',
-      'The installed beta labels may not match the official 2.4.5 screenshots.',
+      'Labels in flows not driven (browser pane, diff commenting) remain unverified.',
     ],
     selfCheck: [
       { q: 'Why can the desktop app see a session created in the TUI?', a: 'Both are clients of the same server, and sessions are server-side.' },
@@ -321,7 +321,7 @@ export const curriculum = [
       { title: 'Verify the session is shared', detail: 'Open the same session in the TUI or desktop app. It is the same server-side conversation.' },
     ],
     watchFor: [
-      'The extension version (1.24.9) is not the CLI version (2.4.5). Do not use one to judge the other.',
+      'The extension version (1.24.9) is not the CLI version (2.4.6). Do not use one to judge the other.',
       'A rejected permission does not undo earlier approved edits.',
     ],
     selfCheck: [
@@ -343,7 +343,7 @@ export const curriculum = [
     steps: [
       { title: 'Call without credentials', detail: 'The check sends `GET /api/info` with no authorization and expects 401.' },
       { title: 'Call with credentials', detail: 'The app attaches Basic auth from service.json and expects 200.' },
-      { title: 'Compare versions', detail: 'The authenticated body must report 2.4.5.' },
+      { title: 'Compare versions', detail: 'The authenticated body must report 2.4.6.' },
     ],
     watchFor: ['A 200 without auth would mean the server is exposed or auth is disabled. Stop and investigate.'],
     selfCheck: [
@@ -884,8 +884,8 @@ export const curriculum = [
     ],
     concepts: ['version', 'experimental', 'config'],
     steps: [
-      { title: 'Read the version', detail: 'The server reports 2.4.5 in this capture. A different number means the course may be stale.' },
-      { title: 'Compare counts', detail: '205 operations, 89 experimental, 33 tags.' },
+      { title: 'Read the version', detail: 'The server reports 2.4.6 in this capture. A different number means the course may be stale.' },
+      { title: 'Compare counts', detail: '207 operations, 91 experimental, 33 tags.' },
       { title: 'Check the matrix', detail: 'The feature matrix records where each feature was first seen and where to re-check it.' },
     ],
     watchFor: ['Do not upgrade OpenCode to match the course. Refresh the course instead.'],

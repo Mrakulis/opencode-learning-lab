@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Local interactive learning app for every OpenCode 2.4.5 feature",
+  "description": "Local interactive learning app for every OpenCode 2.4.6 feature",
   "engines": {
     "node": ">=22"
   },
