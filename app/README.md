@@ -35,6 +35,7 @@ It reads the OpenCode service registration from `~/.config/opencode/service.json
 - **Changelogs:** 18 public V2 changelog files from v2.2.0 to v2.4.6.
 - **Feature matrix:** the installed/upstream/version/update map.
 - **Guides:** the full Markdown guide library rendered in the app.
+- **BYOK keys:** optional panel that forwards a provider API key to your OpenCode server's credential vault (never stored, logged, or echoed by the Lab).
 - **Progress:** local JSON progress, per-step checkboxes, reset, and export.
 
 ## Safety model

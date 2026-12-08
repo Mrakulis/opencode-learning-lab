@@ -100,7 +100,7 @@ function renderNav(active) {
     ['Learn', learn],
     ['Reference', reference],
     ['Archive', archive],
-    ['System', [{ id: 'settings', label: 'Settings' }]],
+    ['System', [{ id: 'settings', label: 'Settings' }, { id: 'keys', label: 'BYOK keys' }]],
   ];
   $('#nav').innerHTML = groups.map(([title, items]) => `
     <div class="nav-group">${esc(title)}</div>
@@ -642,6 +642,68 @@ function renderGuides(file) {
     .catch((error) => { if (reader.isConnected) reader.textContent = `Could not load ${selected}: ${error.message ?? error}`; });
 }
 
+// -------------------------------------------------------------- BYOK keys
+async function renderKeys() {
+  setHeader('System', 'Bring your own key');
+  $('#view').innerHTML = `<div class="grid two">
+    <div class="card"><div class="kicker">How it works</div><h2>Your key, your server</h2>
+      <p>Paste a provider API key and the Lab sends it straight to your local OpenCode server, which stores it in its own credential vault — the same store <code>/connect</code> in the TUI uses. The Lab never saves, logs, or displays the key after you submit, and this page only works on this machine (loopback).</p>
+      <p>After saving, pick a model: <code>/models</code> in the TUI or <b>Settings → Models</b> in the OpenCode desktop app. Model lessons then use your server's default model. Alternatives: <code>opencode auth login</code> in a terminal, or an <code>{env:NAME}</code> reference in <code>opencode.json</code>.</p>
+      <p class="evidence">Never commit keys, paste them into chats, or share screenshots showing them. Revoke a key at the provider if it leaks.</p></div>
+    <div class="card"><div class="kicker">Add a key</div><h2>Provider API key</h2>
+      <div class="filters"><input id="byok-filter" class="input wide" type="search" placeholder="Filter providers…" autocomplete="off"></div>
+      <div style="height:10px"></div>
+      <select id="byok-provider" class="select wide" size="10" aria-label="Provider"><option value="">Loading providers…</option></select>
+      <div style="height:10px"></div>
+      <input id="byok-key" class="input wide" type="password" placeholder="Paste API key" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <div style="height:10px"></div>
+      <input id="byok-label" class="input wide" type="text" placeholder="Label (optional, e.g. Work account)" maxlength="80" autocomplete="off">
+      <div style="height:12px"></div>
+      <div class="filters"><button class="button primary" id="byok-submit">Save key to server</button></div>
+      <div id="byok-result" class="evidence" style="margin-top:12px">Not submitted yet.</div></div>
+  </div>`;
+  const selectEl = $('#byok-provider');
+  const filterEl = $('#byok-filter');
+  const keyEl = $('#byok-key');
+  const labelEl = $('#byok-label');
+  const resultEl = $('#byok-result');
+  const submitEl = $('#byok-submit');
+  let providers = [];
+  const paint = () => {
+    const q = filterEl.value.trim().toLowerCase();
+    const shown = providers.filter((p) => !q || p.name.toLowerCase().includes(q) || p.id.includes(q));
+    selectEl.innerHTML = shown.length
+      ? shown.map((p) => `<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.id)})</option>`).join('')
+      : '<option value="">No providers match</option>';
+  };
+  try {
+    const data = await P.api('/app-api/integrations');
+    providers = (data?.integrations ?? []).filter((p) => (p.methods ?? []).includes('key'));
+    paint();
+    if (!providers.length) resultEl.textContent = 'No key-based providers were returned by the server.';
+  } catch {
+    resultEl.textContent = 'Could not list providers. Is the OpenCode server running?';
+  }
+  filterEl.addEventListener('input', paint);
+  submitEl.addEventListener('click', async () => {
+    const integrationID = selectEl.value;
+    const key = keyEl.value;
+    resultEl.textContent = 'Saving to your OpenCode server…';
+    submitEl.disabled = true;
+    try {
+      const r = await P.api('/app-api/provider-key', { method: 'POST', body: JSON.stringify({ integrationID, key, label: labelEl.value }) });
+      resultEl.textContent = r?.ok
+        ? `${r.message} Now pick a model (/models in the TUI or Settings → Models).`
+        : `Not saved: ${r?.message ?? 'the provider rejected the key'}`;
+    } catch {
+      resultEl.textContent = 'Not saved: could not reach the Lab server.';
+    } finally {
+      keyEl.value = '';
+      submitEl.disabled = false;
+    }
+  });
+}
+
 // -------------------------------------------------------------- settings
 function renderSettings() {
   setHeader('System', 'Settings');
@@ -720,7 +782,7 @@ async function toggleEvents() {
 function router() {
   const hash = decodeURIComponent(location.hash.replace(/^#\/?/, '')) || 'dashboard';
   const [route, arg] = hash.split('/');
-  const nav = { dashboard: 'dashboard', course: 'course', path: 'course', lesson: 'course', map: 'map', glossary: 'glossary', catalog: 'catalog', coverage: 'coverage', 'docs-index': 'docs-index', explorer: 'explorer', changelogs: 'changelogs', matrix: 'matrix', guides: 'guides', settings: 'settings' }[route] ?? 'dashboard';
+  const nav = { dashboard: 'dashboard', course: 'course', path: 'course', lesson: 'course', map: 'map', glossary: 'glossary', catalog: 'catalog', coverage: 'coverage', 'docs-index': 'docs-index', explorer: 'explorer', changelogs: 'changelogs', matrix: 'matrix', guides: 'guides', settings: 'settings', keys: 'keys' }[route] ?? 'dashboard';
   renderNav(nav);
   if (route === 'dashboard') return renderDashboard();
   if (route === 'course' || route === 'path') return renderCourse();
@@ -735,6 +797,7 @@ function router() {
   if (route === 'matrix') return renderMatrix();
   if (route === 'guides') return renderGuides(arg);
   if (route === 'settings') return renderSettings();
+  if (route === 'keys') return renderKeys();
   return renderDashboard();
 }
 

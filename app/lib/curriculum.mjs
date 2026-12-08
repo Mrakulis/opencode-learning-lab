@@ -600,6 +600,7 @@ export const curriculum = [
     steps: [
       { title: 'Check what exists', detail: 'Run `opencode auth list`. An empty list is the most common reason a first prompt fails.' },
       { title: 'Add a provider', detail: 'Run `opencode auth login`, pick a provider, and paste the key into the prompt.' },
+      { title: 'Or use the Lab BYOK page', detail: 'Open **BYOK keys** in the sidebar, choose the provider, and paste the key there. The Lab forwards it to your server vault and never stores it; the field clears after submit.' },
       { title: 'Keep the key out of the repo', detail: 'Never write a key into `opencode.json`, a `.env` file, or a commit. Use the auth store or an environment variable.' },
       { title: 'Pick a model', detail: 'List models and choose one you can afford. A smaller model is fine for the first prompt.' },
       { title: 'Prove it', detail: 'Send one short prompt in the TUI. A reply proves the credential, model, and network path together.' },

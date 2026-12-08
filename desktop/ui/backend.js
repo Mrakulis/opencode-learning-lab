@@ -199,6 +199,37 @@ export async function api(path, options = {}) {
     await markComplete(id, lesson.mode ?? 'auto');
     return { ok: true, progress };
   }
+  if (path === '/app-api/integrations' && method === 'GET') {
+    const result = await ocCall('GET', '/api/integration');
+    const list = result.data?.data ?? result.data ?? [];
+    return {
+      ok: true,
+      integrations: (Array.isArray(list) ? list : [])
+        .map((item) => ({
+          id: String(item.id ?? ''),
+          name: String(item.name ?? item.id ?? ''),
+          methods: [...new Set((Array.isArray(item.methods) ? item.methods : []).map((m) => (typeof m === 'string' ? m : String(m.type ?? m.id ?? ''))).filter(Boolean))],
+        }))
+        .filter((item) => item.id)
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    };
+  }
+  if (path === '/app-api/provider-key' && method === 'POST') {
+    const integrationID = String(body?.integrationID ?? '');
+    const key = typeof body?.key === 'string' ? body.key.trim() : '';
+    const label = typeof body?.label === 'string' ? body.label.trim().slice(0, 80) : '';
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(integrationID)) return { ok: false, status: 400, message: 'Invalid provider selection.' };
+    if (!key || key.length < 8 || key.length > 1024 || /\s/.test(key)) return { ok: false, status: 400, message: 'Enter a valid API key (8-1024 characters, no spaces).' };
+    const scrub = (text) => String(text ?? '').split(key).join('[redacted]').slice(0, 240);
+    try {
+      const result = await ocCall('POST', `/api/integration/${integrationID}/connect/key`, { key, ...(label ? { label } : {}) });
+      const ok = result.status >= 200 && result.status < 300;
+      const upstream = result.data?.message ?? result.data?.error ?? (typeof result.data === 'string' ? result.data : '') ?? result.text ?? '';
+      return { ok, status: result.status, message: ok ? 'Key saved by your OpenCode server.' : scrub(upstream) || `The provider rejected the key (HTTP ${result.status}).` };
+    } catch (error) {
+      return { ok: false, status: 0, message: scrub(error.message) || 'Could not reach the OpenCode server.' };
+    }
+  }
   throw new Error(`Unknown app endpoint: ${method} ${path}`);
 }
 
