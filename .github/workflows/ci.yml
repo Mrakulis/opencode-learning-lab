@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Syntax checks
+        run: node --experimental-vm-modules app/test/syntax-check.mjs
+
+      - name: Catalog parity vs pinned schema snapshot
+        run: node app/test/catalog-parity.mjs
+
+      - name: Desktop data regenerated and current
+        run: |
+          node desktop/scripts/build-data.mjs
+          git diff --exit-code -- desktop/ui

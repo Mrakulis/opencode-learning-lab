@@ -9,6 +9,6 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test"
+    "test": "node --experimental-vm-modules test/syntax-check.mjs && node test/catalog-parity.mjs"
   }
 }
