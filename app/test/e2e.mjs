@@ -17,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const BASE = process.env.LAB_BASE_URL ?? 'http://127.0.0.1:4173';
+const LIVE_BASE = process.env.OPENCODE_URL ?? 'http://127.0.0.1:28894';
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const WITH_MODEL = process.env.E2E_WITH_MODEL !== '0';
 const progressFile = path.join(REPO, 'app', '.data', 'progress.json');
@@ -38,6 +39,7 @@ async function jpost(p, body) {
   return { status: r.status, body: await r.json().catch(() => null) };
 }
 function liveAuth() {
+  if (process.env.OPENCODE_PASSWORD) return 'Basic ' + Buffer.from(`opencode:${process.env.OPENCODE_PASSWORD}`).toString('base64');
   const svc = JSON.parse(fs.readFileSync(path.join(os.homedir(), '.config', 'opencode', 'service.json'), 'utf8'));
   return 'Basic ' + Buffer.from(`opencode:${svc.password}`).toString('base64');
 }
@@ -71,7 +73,7 @@ try {
   check('catalog operations array complete', catOps.length === counts.operations && catOps.every((o) => /^GET |^POST |^PUT |^DELETE |^PATCH /.test(o) && o.split(' ').length === 2), `n=${catOps.length}`);
   const snap = JSON.parse(fs.readFileSync(path.join(REPO, 'docs', 'opencode-api', 'openapi.json'), 'utf8'));
   const snapOps = opsOf(snap);
-  const liveRes = await fetch('http://127.0.0.1:28894/openapi.json', { headers: { authorization: liveAuth() } });
+  const liveRes = await fetch(LIVE_BASE + '/openapi.json', { headers: { authorization: liveAuth() } });
   const live = await liveRes.json();
   const liveOps = opsOf(live);
   const eq = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
@@ -140,7 +142,7 @@ try {
   check('progress recorded completions', completed >= results.lessons.pass.length, `completed=${completed}`);
   const auth = liveAuth();
   for (const q of ['lab-', 'capstone']) {
-    const r = await fetch(`http://127.0.0.1:28894/api/session?search=${encodeURIComponent(q)}&limit=50`, { headers: { authorization: auth } });
+    const r = await fetch(`${LIVE_BASE}/api/session?search=${encodeURIComponent(q)}&limit=50`, { headers: { authorization: auth } });
     const b = await r.json().catch(() => ({}));
     const mine = (b.data ?? []).filter((s) => (s.title || '').startsWith('lab-') || (s.title || '').includes('capstone-shared'));
     check(`no leftover '${q}' sessions on server`, mine.length === 0, `found=${mine.length}`);

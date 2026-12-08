@@ -1,5 +1,7 @@
 # OpenCode Learning Lab
 
+[![CI](https://github.com/Mrakulis/opencode-learning-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Mrakulis/opencode-learning-lab/actions/workflows/ci.yml)
+
 Interactive learning app for OpenCode 2.4.6 plus the full evidence-backed guide library.
 
 ## Start the app

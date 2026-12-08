@@ -1,0 +1,65 @@
+name: e2e
+
+# Manual-only: spins up a sandboxed OpenCode server plus the Lab and runs
+# every lesson through the real HTTP runner (model-calling lessons are
+# skipped via E2E_WITH_MODEL=0; run app/test/e2e.mjs locally for those).
+on:
+  workflow_dispatch:
+
+jobs:
+  lessons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install OpenCode CLI
+        run: npm install -g @opencode/cli@2.4.6
+
+      - name: Start sandboxed OpenCode server
+        shell: bash
+        run: |
+          export HOME="$RUNNER_TEMP/sandbox/home"
+          export OPENCODE_DB="$RUNNER_TEMP/sandbox/opencode.db"
+          export OPENCODE_PASSWORD="ci-sandbox-password"
+          mkdir -p "$HOME/.config/opencode"
+          printf '{"model":"opencode/muse-ember-1.1-free"}' > "$HOME/.config/opencode/opencode.json"
+          nohup opencode serve --port 4097 > "$RUNNER_TEMP/sandbox-server.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS -u "opencode:$OPENCODE_PASSWORD" http://127.0.0.1:4097/api/info >/dev/null 2>&1; then
+              echo "sandbox server ready"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "--- sandbox server log ---"
+          cat "$RUNNER_TEMP/sandbox-server.log"
+          exit 1
+
+      - name: Start Learning Lab
+        shell: bash
+        run: |
+          export OPENCODE_URL=http://127.0.0.1:4097
+          export OPENCODE_PASSWORD="ci-sandbox-password"
+          export LAB_NO_OPEN=1
+          nohup node app/server.mjs > "$RUNNER_TEMP/lab.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/app-api/health >/dev/null 2>&1; then
+              echo "lab ready"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "--- lab log ---"
+          cat "$RUNNER_TEMP/lab.log"
+          exit 1
+
+      - name: Run E2E lessons (no model calls)
+        run: node app/test/e2e.mjs
+        env:
+          E2E_WITH_MODEL: "0"
+          OPENCODE_URL: http://127.0.0.1:4097
+          OPENCODE_PASSWORD: ci-sandbox-password
