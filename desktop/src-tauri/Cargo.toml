@@ -1,0 +1,20 @@
+[package]
+name = "opencode-learning-lab"
+version = "0.1.0"
+description = "OpenCode interactive learning lab"
+edition = "2021"
+
+[lib]
+name = "opencode_learning_lab_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+dirs = "6"
+futures-util = "0.3"

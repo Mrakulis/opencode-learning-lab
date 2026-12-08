@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-skin="desktop">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenCode Learning Lab</title>
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">OC</div>
+        <div>
+          <div class="brand-title">Learning Lab</div>
+          <div class="brand-sub">OpenCode 2.4.5</div>
+        </div>
+      </div>
+      <nav id="nav" class="nav"></nav>
+      <div class="sidebar-foot">
+        <div id="server-pill" class="pill">connecting…</div>
+        <button id="reset-button" class="button ghost small">Reset lab state</button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div id="view-kicker" class="kicker">Learn</div>
+          <h1 id="view-title">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="skins" aria-label="Client skin">
+            <button data-skin="tui" title="OpenCode terminal colours">TUI</button>
+            <button data-skin="desktop" title="OpenCode desktop colours">Desktop</button>
+            <button data-skin="vscode" title="VS Code sidebar colours">VS Code</button>
+          </div>
+          <div id="progress-pill" class="pill strong">0 / 0 lessons</div>
+          <button id="refresh-button" class="button ghost small">Refresh</button>
+        </div>
+      </header>
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+  <div id="drawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-backdrop"></div>
+    <div class="drawer-panel">
+      <button id="drawer-close" class="icon-button">×</button>
+      <div id="drawer-body"></div>
+    </div>
+  </div>
+  <script type="module" src="/assets/platform.js"></script>
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>
